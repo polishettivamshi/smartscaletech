@@ -324,4 +324,10 @@
     <priority>0.5</priority>
   </url>
 
+  <url>
+    <loc>https://smartscaletech.vercel.app/courses</loc>
+  </url>
+  <url>
+    <loc>https://smartscaletech.vercel.app/courses/python-development</loc>
+  </url>
 </urlset>

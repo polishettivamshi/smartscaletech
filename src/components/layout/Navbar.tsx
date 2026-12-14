@@ -107,7 +107,7 @@ export const Navbar = () => {
         </Link>
 
         {/* Desktop Center Navigation */}
-        <div className="hidden lg:flex items-center gap-7">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-7">
           {/* Services Mega Menu */}
           <div
             className="relative"
@@ -257,6 +257,17 @@ export const Navbar = () => {
             Our Work
           </Link>
 
+          <Link
+            to="/courses"
+            className={`text-sm font-medium transition-colors ${
+              pathname.startsWith('/courses')
+                ? 'text-[#B94414]'
+                : 'text-[#111111] hover:text-[#B94414]'
+            }`}
+          >
+            Courses
+          </Link>
+
           {/* Free Tools Dropdown */}
           <div
             className="relative"
@@ -363,6 +374,7 @@ export const Navbar = () => {
               {[
                 { label: 'Services Overview', to: '/#services' },
                 { label: 'Our Work & Case Studies', to: '/work' },
+                { label: 'Courses', to: '/courses' },
                 { label: 'Before & After Showcase', to: '/#transformations' },
                 { label: 'Final Year Projects', to: '/final-year-projects' },
                 { label: 'Pricing & Bundles', to: '/#pricing' },
