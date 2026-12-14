@@ -40,6 +40,7 @@ import { ProjectsPage } from './components/pages/ProjectsPage';
 import { CaseStudyPage } from './components/pages/CaseStudyPage';
 import { AboutPage } from './components/pages/AboutPage';
 import { ToolsDirectoryPage } from './components/pages/ToolsDirectoryPage';
+import { VerifyCertificatePage } from './components/pages/VerifyCertificatePage';
 import { SEO } from './lib/seo';
 import { serviceRoutes } from './data/serviceRoutes';
 import { CareerAssistantBot } from './components/chat/CareerAssistantBot';
@@ -178,6 +179,7 @@ function App() {
             <Route path="/work/:slug" element={<CaseStudyPage />} />
             <Route path="/tools" element={<ToolsDirectoryPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/verify/:certificate_id" element={<VerifyCertificatePage />} />
             <Route path="/free-ats-resume-checker" element={<FreeATSCheckerPage />} />
             <Route path="/ats-checker" element={<Navigate to="/free-ats-resume-checker" replace />} />
             <Route path="/linkedin-headline-generator" element={<LinkedInHeadlineGeneratorPage />} />

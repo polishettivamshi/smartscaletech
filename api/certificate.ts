@@ -1,0 +1,64 @@
+import { Pool } from 'pg';
+
+interface ApiRequest {
+  method?: string;
+  query?: Record<string, string | string[] | undefined>;
+}
+
+interface ApiResponse {
+  status(code: number): ApiResponse;
+  json(body: Record<string, unknown>): void;
+}
+
+interface CertificateRow {
+  student_name: string;
+  certificate_id: string;
+  start_date: string;
+  end_date: string;
+  issue_date: string;
+  course: string;
+  duration: string;
+  verification_url: string;
+}
+
+let pool: Pool | undefined;
+
+function getPool(): Pool {
+  if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is not configured');
+  pool ??= new Pool({
+    connectionString: process.env.DATABASE_URL,
+    // Hosted PostgreSQL providers commonly require TLS. Local development can
+    // use an unencrypted connection by setting DATABASE_SSL=false.
+    ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
+    max: 5,
+    connectionTimeoutMillis: 5000,
+  });
+  return pool;
+}
+
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+
+  const rawId = req.query?.certificate_id;
+  const certificateId = Array.isArray(rawId) ? rawId[0] : rawId;
+  if (!certificateId || !/^[A-Za-z0-9-]{1,80}$/.test(certificateId)) {
+    return res.status(400).json({ error: 'A valid certificate ID is required' });
+  }
+
+  try {
+    const result = await getPool().query<CertificateRow>(
+      `SELECT student_name, certificate_id,
+              to_char(start_date, 'YYYY-MM-DD') AS start_date,
+              to_char(end_date, 'YYYY-MM-DD') AS end_date,
+              to_char(issue_date, 'YYYY-MM-DD') AS issue_date,
+              course, duration, verification_url
+       FROM certificates WHERE certificate_id = $1 LIMIT 1`,
+      [certificateId],
+    );
+    if (!result.rows[0]) return res.status(404).json({ error: 'Certificate not found' });
+    return res.status(200).json({ certificate: result.rows[0] });
+  } catch (error) {
+    console.error('[Certificate Lookup Error]', error);
+    return res.status(503).json({ error: 'Certificate verification is temporarily unavailable' });
+  }
+}
