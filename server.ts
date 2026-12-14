@@ -29,6 +29,43 @@ async function startServer() {
 
   app.use(express.json({ limit: '64kb' }));
 
+  app.get('/api/certificate', async (req, res) => {
+    const certificateId = typeof req.query.certificate_id === 'string' ? req.query.certificate_id : '';
+    if (!/^[A-Za-z0-9-]{1,80}$/.test(certificateId)) {
+      return res.status(400).json({ error: 'A valid certificate ID is required' });
+    }
+    if (!process.env.DATABASE_URL) {
+      return res.status(503).json({ error: 'Certificate verification is not configured' });
+    }
+    try {
+      const { Pool } = await import('pg');
+      const db = new Pool({
+        connectionString: process.env.DATABASE_URL,
+        ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
+        max: 5,
+        connectionTimeoutMillis: 5000,
+      });
+      try {
+        const result = await db.query(
+          `SELECT student_name, certificate_id,
+                  to_char(start_date, 'YYYY-MM-DD') AS start_date,
+                  to_char(end_date, 'YYYY-MM-DD') AS end_date,
+                  to_char(issue_date, 'YYYY-MM-DD') AS issue_date,
+                  course, duration, verification_url
+           FROM certificates WHERE certificate_id = $1 LIMIT 1`,
+          [certificateId],
+        );
+        if (!result.rows[0]) return res.status(404).json({ error: 'Certificate not found' });
+        return res.json({ certificate: result.rows[0] });
+      } finally {
+        await db.end();
+      }
+    } catch (error) {
+      console.error('[Certificate Lookup Error]', error);
+      return res.status(503).json({ error: 'Certificate verification is temporarily unavailable' });
+    }
+  });
+
   const maskPhone = (phone: string): string => {
     const digits = phone.replace(/\D/g, '');
     return digits.length >= 4 ? `***${digits.slice(-4)}` : '***';
