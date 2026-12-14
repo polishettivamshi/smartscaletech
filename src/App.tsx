@@ -13,6 +13,7 @@ import {
   useParams,
 } from 'react-router-dom';
 import { Navbar } from './components/layout/Navbar';
+import { CourseAnnouncement } from './components/home/CourseAnnouncement';
 import { Hero } from './components/home/Hero';
 import { TrustGuaranteeBanner } from './components/home/TrustGuaranteeBanner';
 import { WhoWeHelpSection } from './components/home/WhoWeHelpSection';
@@ -40,6 +41,8 @@ import { ProjectsPage } from './components/pages/ProjectsPage';
 import { CaseStudyPage } from './components/pages/CaseStudyPage';
 import { AboutPage } from './components/pages/AboutPage';
 import { ToolsDirectoryPage } from './components/pages/ToolsDirectoryPage';
+import { CoursesPage } from './components/pages/CoursesPage';
+import { CourseDetailPage } from './components/pages/CourseDetailPage';
 import { VerifyCertificatePage } from './components/pages/VerifyCertificatePage';
 import { SEO } from './lib/seo';
 import { serviceRoutes } from './data/serviceRoutes';
@@ -169,6 +172,7 @@ function HomePage() {
 function App() {
   return (
     <Router>
+      <CourseAnnouncement />
       <div className="min-h-screen bg-page flex flex-col">
         <Navbar />
         <RouteEffects />
@@ -178,6 +182,8 @@ function App() {
             <Route path="/work" element={<ProjectsPage />} />
             <Route path="/work/:slug" element={<CaseStudyPage />} />
             <Route path="/tools" element={<ToolsDirectoryPage />} />
+            <Route path="/courses" element={<CoursesPage />} />
+            <Route path="/courses/:slug" element={<CourseDetailPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/verify/:certificate_id" element={<VerifyCertificatePage />} />
             <Route path="/free-ats-resume-checker" element={<FreeATSCheckerPage />} />

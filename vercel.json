@@ -48,7 +48,11 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|videos/|assets/|.*\\.(?:mp4|webm|webp|png|jpg|jpeg|svg|ico|xml|txt|webmanifest|json|js|css|html)$).*)",
+      "source": "/verify/:certificate_id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/((?!api/|videos/|assets/|.*\\.(?:mp4|webm|webp|png|jpg|jpeg|svg|ico|xml|txt|webmanifest|json|js|css|html|pdf)$).*)",
       "destination": "/index.html"
     }
   ]

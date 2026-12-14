@@ -11,6 +11,16 @@ const SITE_URL = 'https://smartscaletech.vercel.app';
 
 // Route specific metadata dictionary for SEO prerendering
 const ROUTE_METADATA = {
+  courses: {
+    title: 'Courses | Smart Scale Tech',
+    description: 'Explore practical technology courses from Smart Scale Tech.',
+    h1: 'Courses',
+  },
+  'courses/python-development': {
+    title: 'Python Backend Development | Smart Scale Tech',
+    description: 'Explore live Python backend training and register interest in the first batch.',
+    h1: 'Python Backend Development',
+  },
   'ats-resume-writing-hyderabad': {
     title: 'ATS Resume Writing Services in Hyderabad | Smart Scale Tech',
     description: 'Professional ATS resume writing in Hyderabad. Keyword-optimised resumes that clear applicant tracking systems. First draft in 24-48 hours, revisions included.',

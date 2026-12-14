@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { Linkedin, Instagram, Youtube, Send, MessageCircle, Mail, Phone, MapPin } from 'lucide-react';
+import { COURSE_CATALOG } from '../../data/courseCatalog';
 
 export const Footer = () => {
   return (
     <footer id="contact" className="bg-cream-subtle/70 border-t border-border-hairline pt-16 pb-10 text-carbon">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-14 gap-10 lg:gap-12 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.1fr)_minmax(0,0.85fr)_minmax(0,1.7fr)] xl:gap-4 pb-14 border-b border-border-hairline">
+        <div className="grid grid-cols-1 md:grid-cols-14 gap-10 lg:gap-12 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,1.35fr)] xl:gap-4 pb-14 border-b border-border-hairline">
           {/* Brand Summary */}
           <div className="md:col-span-4 xl:col-span-1 space-y-5">
             <Link to="/" className="inline-flex items-center gap-2.5">
@@ -53,6 +54,25 @@ export const Footer = () => {
                 </a>
               ))}
             </div>
+          </div>
+
+          {/* Courses */}
+          <div className="md:col-span-2 xl:col-span-1">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-carbon mb-4">
+              Courses
+            </h2>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link to="/courses" className="text-muted-accessible hover:text-[#B94414] transition-colors">
+                  All Courses
+                </Link>
+              </li>
+              {COURSE_CATALOG.map((course) => <li key={course.slug}>
+                <Link to={`/courses/${course.slug}`} className="text-muted-accessible hover:text-[#B94414] transition-colors">
+                  {course.title}
+                </Link>
+              </li>)}
+            </ul>
           </div>
 
           {/* Column 1: Business Solutions */}
