@@ -49,11 +49,11 @@
   "rewrites": [
     {
       "source": "/verify/:certificate_id",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/((?!api/|videos/|assets/|.*\\.(?:mp4|webm|webp|png|jpg|jpeg|svg|ico|xml|txt|webmanifest|json|js|css|html|pdf)$).*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
