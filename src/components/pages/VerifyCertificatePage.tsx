@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BadgeCheck, Printer } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { useParams } from 'react-router-dom';
 import { SEO } from '../../lib/seo';
 
@@ -74,6 +75,13 @@ function CertificateArtwork({ certificate }: { certificate: Certificate }) {
   const medalCenterY = 148.5;
   const medalSize = 38 * 72 / 25.4;
   const signatureX = 610;
+  const qrCenterX = 758;
+  const qrSize = 72;
+  const certificateId = encodeURIComponent(certificate.certificate_id);
+  const customUrl = certificate.verification_url?.replaceAll('{certificate_id}', certificateId);
+  const verificationUrl = customUrl?.startsWith('https://')
+    ? customUrl
+    : `https://smartscaletech.vercel.app/verify/${certificateId}`;
 
   return (
     <svg
@@ -139,12 +147,23 @@ function CertificateArtwork({ certificate }: { certificate: Certificate }) {
       <text x={signatureX} y={y(101)} textAnchor="middle" fill="#161411" fontFamily="Times New Roman, serif" fontSize="16" fontWeight="bold">Vamshi Polishetti</text>
       <text x={signatureX} y={y(86)} textAnchor="middle" fill="#161411" fontFamily="Arial, sans-serif" fontSize="10">Founder &amp; CEO | Python Trainer</text>
       <text x={signatureX} y={y(71)} textAnchor="middle" fill="#161411" fontFamily="Arial, sans-serif" fontSize="10">Authorized Signatory</text>
+      <a href={verificationUrl} aria-label="Verify this certificate">
+        <QRCodeSVG
+          value={verificationUrl}
+          x={qrCenterX - qrSize / 2}
+          y={y(158 + qrSize / 2)}
+          size={qrSize}
+          marginSize={4}
+          level="M"
+        />
+        <text x={qrCenterX} y={y(108)} textAnchor="middle" fill="#161411" fontFamily="Arial, sans-serif" fontSize="9" fontWeight="bold">Scan to verify</text>
+      </a>
       <text x={sealCenterX} y={y(93)} textAnchor="middle" fill="#B94D12" fontFamily="Times New Roman, serif" fontSize="18" fontWeight="bold">SmartScaleTech</text>
       <text x={sealCenterX} y={y(76)} textAnchor="middle" fill="#161411" fontFamily="Arial, sans-serif" fontSize="10">Training &amp; Course Completion</text>
       <text x={middle} y={y(52)} textAnchor="middle" fill="#161411" fontFamily="Times New Roman, serif" fontSize="17" fontStyle="italic">Build Smart. Scale Beyond.</text>
       <line x1={middle - 184} y1={y(57)} x2={middle - 128} y2={y(57)} stroke="#B94D12" />
       <line x1={middle + 128} y1={y(57)} x2={middle + 184} y2={y(57)} stroke="#B94D12" />
-      <a href={certificate.verification_url}>
+      <a href={verificationUrl}>
         <polygon points={points([[middle - 132, 23], [middle + 120, 23], [middle + 132, 43], [middle - 120, 43]])} fill="#B94D12" />
         <text x={middle} y={y(29)} textAnchor="middle" fill="#FAF5E9" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="bold">smartscaletech.vercel.app</text>
       </a>
