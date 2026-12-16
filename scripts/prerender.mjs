@@ -8,18 +8,26 @@ const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
 
 const SITE_URL = 'https://smartscaletech.vercel.app';
+const PYTHON_COURSE_PREVIEW = {
+  image: '/assets/python-backend-course-banner.webp',
+  imageAlt: 'Python Backend Development course illustration',
+  imageWidth: 1536,
+  imageHeight: 1024,
+};
 
 // Route specific metadata dictionary for SEO prerendering
 const ROUTE_METADATA = {
   courses: {
     title: 'Courses | Smart Scale Tech',
-    description: 'Explore practical technology courses from Smart Scale Tech.',
+    description: 'Explore upcoming instructor-led technology courses and register for first-batch updates from Smart Scale Tech.',
     h1: 'Courses',
+    ...PYTHON_COURSE_PREVIEW,
   },
   'courses/python-development': {
-    title: 'Python Backend Development | Smart Scale Tech',
-    description: 'Explore live Python backend training and register interest in the first batch.',
+    title: 'Python Backend Development Course | Smart Scale Tech',
+    description: 'Explore the upcoming live Python backend development course and register for first-batch updates. Covers FastAPI, REST APIs, MySQL and testing.',
     h1: 'Python Backend Development',
+    ...PYTHON_COURSE_PREVIEW,
   },
   'ats-resume-writing-hyderabad': {
     title: 'ATS Resume Writing Services in Hyderabad | Smart Scale Tech',
@@ -179,7 +187,9 @@ const ROUTE_METADATA = {
   'services/web-development': {
     title: 'Custom Web Development | SmartScaleTech (SST)',
     description: 'Custom business websites and scalable React, Python, FastAPI & Django web applications built in Hitech City, Hyderabad.',
-    h1: 'Custom Web Development'
+    h1: 'Custom Web Development',
+    image: '/assets/aistudio/web_development_8934074c.webp',
+    imageAlt: 'Custom web development service illustration',
   },
   'services/ui-ux-design': {
     title: 'UI/UX Design Systems | SmartScaleTech (SST)',
@@ -189,7 +199,9 @@ const ROUTE_METADATA = {
   'services/ai-integration': {
     title: 'AI Integration & Workflows | SmartScaleTech (SST)',
     description: 'Server-side AI advisors, document workflows, and structured automation built with safe proxy endpoints and reliable fallbacks.',
-    h1: 'AI Integration & Workflows'
+    h1: 'AI Integration & Workflows',
+    image: '/assets/aistudio/AI_Integration_Tech_Illustration_b5cebfe1.webp',
+    imageAlt: 'AI integration service illustration',
   },
   'services/api-development': {
     title: 'API Development & Integration | SmartScaleTech (SST)',
@@ -224,12 +236,16 @@ const ROUTE_METADATA = {
   'services/resume-writing': {
     title: 'ATS Resume Writing | SmartScaleTech (SST)',
     description: 'Single-column ATS-safe resumes engineered around role keywords and quantified impact.',
-    h1: 'ATS Resume Writing'
+    h1: 'ATS Resume Writing',
+    image: '/assets/aistudio/Resume_Optimization__Before___After_38faafe1.webp',
+    imageAlt: 'Resume writing before-and-after example',
   },
   'services/linkedin-optimization': {
     title: 'LinkedIn Profile Optimization | SmartScaleTech (SST)',
     description: 'Search-weighted LinkedIn headline, About story rewrite, Experience bullets, and custom profile banner.',
-    h1: 'LinkedIn Profile Optimization'
+    h1: 'LinkedIn Profile Optimization',
+    image: '/assets/aistudio/LinkedIn_Profile_Transformation__Before_and_After_970bdafd.webp',
+    imageAlt: 'LinkedIn profile optimization before-and-after example',
   },
   'services/naukri-optimization': {
     title: 'Naukri Profile Optimization | SmartScaleTech (SST)',
@@ -319,6 +335,15 @@ for (const route of routes) {
       /<p>Independent digital technology and career solutions studio in Hitech City, Hyderabad building custom websites, UI\/UX systems, AI workflows, ATS resumes, LinkedIn profiles, and final year projects\.<\/p>/i,
       `<p>${meta.description}</p>`
     );
+
+  if (meta.image) {
+    const imageUrl = `${SITE_URL}${meta.image}`;
+    pageHtml = pageHtml
+      .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*/gi, `$1${imageUrl}`)
+      .replace(/(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*/gi, `$1${meta.imageAlt}`)
+      .replace(/<meta property="og:image:width" content="[^"]*"\s*\/>/i, meta.imageWidth ? `<meta property="og:image:width" content="${meta.imageWidth}" />` : '')
+      .replace(/<meta property="og:image:height" content="[^"]*"\s*\/>/i, meta.imageHeight ? `<meta property="og:image:height" content="${meta.imageHeight}" />` : '');
+  }
 
   fs.writeFileSync(path.resolve(targetDir, 'index.html'), pageHtml, 'utf-8');
   console.log(`[prerender] Wrote customized SEO entry: /${route}/index.html`);

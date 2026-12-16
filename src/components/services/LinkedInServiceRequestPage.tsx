@@ -1,12 +1,18 @@
 import React from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Linkedin, MessageCircle } from 'lucide-react';
 import { LinkedInServiceRequestForm } from './LinkedInServiceRequestForm';
 import { Breadcrumb } from '../ui/Breadcrumb';
 import { OfferPrice } from '../ui/OfferPrice';
+import { resolveServiceEntry } from '../../data/serviceCatalog';
+import { SEO } from '../../lib/seo';
 
 export const LinkedInServiceRequestPage: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const service = resolveServiceEntry(searchParams.get('service') ?? '');
   return (
     <main className="bg-[#F3EEE3] min-h-screen py-12 lg:py-16 text-[#111111]">
+      <SEO title="Request a Project or Service Quote | Smart Scale Tech" description="Tell SmartScaleTech about your website, AI integration, resume, or LinkedIn project and request a quote." path="/request-service" />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Breadcrumb
           items={[{ label: 'Home', to: '/' }, { label: 'Start a Project' }]}
@@ -59,7 +65,7 @@ export const LinkedInServiceRequestPage: React.FC = () => {
         </div>
 
         <div className="mb-14">
-          <LinkedInServiceRequestForm sourcePage="/request-service" />
+          <LinkedInServiceRequestForm key={service?.slug} sourcePage="/request-service" requestedService={service} />
         </div>
 
         {/* Next Steps */}

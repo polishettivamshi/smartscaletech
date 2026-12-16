@@ -68,21 +68,20 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--border-color);
 }
 
-.advisor-glow {
-  animation: advisor-glow 1.8s ease-in-out infinite;
-}
-
-@keyframes advisor-glow {
-  0%, 100% {
-    box-shadow: 0 0 0 3px rgb(217 84 30 / 42%), 0 0 22px 5px rgb(217 84 30 / 52%);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgb(217 84 30 / 38%), 0 0 44px 16px rgb(217 84 30 / 82%);
-  }
-}
-
 .whatsapp-glow {
+  box-shadow: 0 0 0 1px rgb(22 132 91 / 32%), 0 0 12px 2px rgb(22 132 91 / 38%);
   animation: whatsapp-glow 1.8s ease-in-out infinite;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #B94414;
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  #main-content:has(:is(input, textarea, select):focus) ~ .site-contact-actions {
+    display: none;
+  }
 }
 
 @keyframes whatsapp-glow {

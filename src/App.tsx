@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useState } from 'react';
 import {
   BrowserRouter as Router,
   Routes,
@@ -29,10 +29,6 @@ import { Footer } from './components/layout/Footer';
 import { NotFound } from './components/layout/NotFound';
 import { FloatingActions } from './components/home/FloatingActions';
 import { SampleShowcaseModal } from './components/home/SampleShowcaseModal';
-import { FreeATSCheckerPage } from './components/tools/FreeATSCheckerPage';
-import { LinkedInHeadlineGeneratorPage } from './components/tools/LinkedInHeadlineGeneratorPage';
-import { JobReadinessAuditPage } from './components/tools/JobReadinessAuditPage';
-import { CustomPackageBuilderPage } from './components/tools/CustomPackageBuilderPage';
 import { FinalYearProjectsPage } from './components/services/FinalYearProjectsPage';
 import { LinkedInServiceRequestPage } from './components/services/LinkedInServiceRequestPage';
 import { ServicesPage } from './components/services/ServicesPage';
@@ -49,6 +45,11 @@ import { serviceRoutes } from './data/serviceRoutes';
 import { CareerAssistantBot } from './components/chat/CareerAssistantBot';
 import { LinkedInServiceRequestForm } from './components/services/LinkedInServiceRequestForm';
 
+const FreeATSCheckerPage = lazy(() => import('./components/tools/FreeATSCheckerPage').then(({ FreeATSCheckerPage }) => ({ default: FreeATSCheckerPage })));
+const LinkedInHeadlineGeneratorPage = lazy(() => import('./components/tools/LinkedInHeadlineGeneratorPage').then(({ LinkedInHeadlineGeneratorPage }) => ({ default: LinkedInHeadlineGeneratorPage })));
+const JobReadinessAuditPage = lazy(() => import('./components/tools/JobReadinessAuditPage').then(({ JobReadinessAuditPage }) => ({ default: JobReadinessAuditPage })));
+const CustomPackageBuilderPage = lazy(() => import('./components/tools/CustomPackageBuilderPage').then(({ CustomPackageBuilderPage }) => ({ default: CustomPackageBuilderPage })));
+
 const CanonicalServiceRoute = () => {
   const { slug = '' } = useParams<{ slug: string }>();
   return <ServicePage slug={slug} />;
@@ -60,7 +61,7 @@ const RouteEffects = () => {
 
   useEffect(() => {
     if (hash) {
-      const el = document.querySelector(hash);
+      const el = document.getElementById(hash.slice(1));
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
         return;
@@ -132,6 +133,7 @@ function HomePage() {
 
   return (
     <main className="bg-page text-page transition-all duration-300">
+      <CourseAnnouncement />
       <Hero onOpenSamples={() => setIsSamplesOpen(true)} />
       <TrustGuaranteeBanner onOpenSamples={() => setIsSamplesOpen(true)} />
       <WhoWeHelpSection />
@@ -172,11 +174,11 @@ function HomePage() {
 function App() {
   return (
     <Router>
-      <CourseAnnouncement />
       <div className="min-h-screen bg-page flex flex-col">
         <Navbar />
         <RouteEffects />
-        <div id="main-content" className="flex-1">
+        <div id="main-content" className="flex-1" tabIndex={-1}>
+          <Suspense fallback={<p role="status" className="mx-auto max-w-6xl p-6">Loading page…</p>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/work" element={<ProjectsPage />} />
@@ -213,12 +215,24 @@ function App() {
             <Route path="/404" element={<NotFound />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </div>
         <Footer />
-        <FloatingActions />
-        <CareerAssistantBot />
+        <SiteContactActions />
       </div>
     </Router>
+  );
+}
+
+function SiteContactActions() {
+  const { pathname } = useLocation();
+  const hasMobilePackageBar = pathname === '/custom-package-builder';
+
+  return (
+    <div className={hasMobilePackageBar ? 'site-contact-actions hidden lg:block' : 'site-contact-actions'}>
+      <FloatingActions />
+      <CareerAssistantBot />
+    </div>
   );
 }
 

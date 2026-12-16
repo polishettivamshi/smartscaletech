@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Eye, MessageCircle, CheckCircle2 } from 'lucide-react';
 import {
   ALL_STRUCTURED_SERVICES,
@@ -19,12 +19,12 @@ import { Breadcrumb } from '../ui/Breadcrumb';
 const PHONE = '+919000859695';
 const WHATSAPP_URL = `https://wa.me/${PHONE.replace(/\D/g, '')}`;
 
-type TrackTab = 'all' | 'career' | 'business';
-
 const ALL_SERVICES_ORDERED = [...CAREER_SERVICES_LIST, ...BUSINESS_SERVICES_LIST];
 
 export const ServicesPage = () => {
-  const [activeTrack, setActiveTrack] = useState<TrackTab>('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const track = searchParams.get('track');
+  const activeTrack = track === 'career' || track === 'business' ? track : 'all';
   const [previewService, setPreviewService] = useState<StructuredServiceEntry | null>(null);
 
   const items =
@@ -71,10 +71,10 @@ export const ServicesPage = () => {
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#57534E] mb-3">
                 Services Overview
               </p>
-              <h2 className="text-section-display font-extrabold text-[#111111] mb-1">
+              <h1 className="text-section-display font-extrabold text-[#111111] mb-1">
                 Full-spectrum career branding{' '}
                 <span className="text-[#B94414]">&amp; digital engineering.</span>
-              </h2>
+              </h1>
               <p className="mt-4 text-base sm:text-[17px] leading-relaxed text-[#57534E]">
                 Browse all {Object.keys(ALL_STRUCTURED_SERVICES).length} studio services across
                 Career Solutions and Business Solutions — with zero duplicates and transparent
@@ -83,7 +83,7 @@ export const ServicesPage = () => {
             </div>
 
             <div
-              role="tablist"
+              role="group"
               aria-label="Service tracks"
               className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#F3EEE3] border border-[#D8D3C9] self-start lg:self-auto shrink-0"
             >
@@ -96,10 +96,9 @@ export const ServicesPage = () => {
                 return (
                   <button
                     key={tab.id}
-                    role="tab"
-                    aria-selected={selected}
+                    aria-pressed={selected}
                     type="button"
-                    onClick={() => setActiveTrack(tab.id)}
+                    onClick={() => setSearchParams(tab.id === 'all' ? {} : { track: tab.id }, { preventScrollReset: true })}
                     className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       selected
                         ? 'bg-[#111111] text-white'
@@ -165,6 +164,12 @@ export const ServicesPage = () => {
                       <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">
                         {service.shortDesc}
                       </p>
+                      <ul aria-label="Included deliverables" className="list-disc space-y-1 pl-4 text-xs text-[#57534E]">
+                        {service.deliverables.slice(0, 2).map((deliverable) => (
+                          <li key={deliverable.title}>{deliverable.title}</li>
+                        ))}
+                      </ul>
+                      {offer && <p className="text-xs font-semibold text-[#57534E]">Turnaround {offer.turnaround}</p>}
                     </div>
                   </div>
 

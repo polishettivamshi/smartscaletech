@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { COURSE_CATALOG } from '../../data/courseCatalog';
 
 const course = COURSE_CATALOG.find((item) => item.slug === 'python-development');
+const announcementKey = 'sst:python-course-announcement-seen';
+let announcementShown = false;
 
 export function CourseAnnouncement() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -11,9 +13,21 @@ export function CourseAnnouncement() {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    if (announcementShown || window.location.hash) return;
+    try {
+      if (sessionStorage.getItem(announcementKey)) return;
+    } catch {
+      // The in-memory flag covers navigation when storage is unavailable.
+    }
 
     const timer = window.setTimeout(() => {
       dialog.showModal();
+      announcementShown = true;
+      try {
+        sessionStorage.setItem(announcementKey, 'true');
+      } catch {
+        // Storage is optional for the announcement.
+      }
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         dialog.animate(
           [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
@@ -35,31 +49,35 @@ export function CourseAnnouncement() {
       ref={dialogRef}
       aria-labelledby="course-announcement-title"
       aria-describedby="course-announcement-details"
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-[#D8D3C9] bg-white p-0 text-[#111] shadow-2xl backdrop:bg-black/60"
+      className="m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-[#D8D3C9] bg-white p-0 text-[#111] shadow-2xl backdrop:bg-black/60 sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:max-w-[clamp(30rem,calc(150dvh-12rem),56rem)]"
     >
-      <div className="p-5 sm:p-8">
-        <div className="flex items-center justify-between gap-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#B94414]">New course</p>
+      <div>
+        <div className="relative">
+          {course.banner && <img {...course.banner} className="block h-auto w-full" />}
           <button
             type="button"
             aria-label="Close course announcement"
             onClick={() => dialogRef.current?.close()}
-            className="grid min-h-11 min-w-11 place-items-center rounded-full text-[#57534E] hover:bg-[#F3EEE3]"
+            className="absolute top-2 right-2 grid size-11 place-items-center rounded-full border border-black/10 bg-white text-[#57534E] shadow-sm hover:bg-[#F3EEE3]"
           >
             <X size={20} aria-hidden="true" />
           </button>
         </div>
-        <h2 id="course-announcement-title" className="mt-1 text-2xl font-extrabold sm:text-3xl tracking-tight">{course.title}</h2>
-        <p id="course-announcement-details" className="mt-3 text-sm leading-relaxed text-[#57534E]">
-          {course.duration} · {course.trainingMode}
-        </p>
-        <Link
-          to={`/courses/${course.slug}`}
-          onClick={() => dialogRef.current?.close()}
-          className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 sm:w-auto rounded-xl bg-[#111] px-5 py-3 text-sm font-semibold text-white hover:bg-[#B94414]"
-        >
-          View course <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+        <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <div>
+            <h2 id="course-announcement-title" className="text-xl font-extrabold tracking-tight sm:text-2xl">{course.title}</h2>
+            <p id="course-announcement-details" className="mt-1 text-sm leading-relaxed text-[#57534E]">
+              Upcoming first batch · {course.duration} · {course.trainingMode}
+            </p>
+          <Link
+            to={`/courses/${course.slug}`}
+            onClick={() => dialogRef.current?.close()}
+            className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#111] px-5 py-3 text-sm font-semibold text-white hover:bg-[#B94414] sm:w-auto"
+          >
+            View course <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          </div>
+        </div>
       </div>
     </dialog>
   );

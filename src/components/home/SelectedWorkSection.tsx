@@ -4,21 +4,20 @@ import { WORK_SHOWCASE } from '../../data/workShowcase';
 import { SectionHeading } from '../ui/SectionHeading';
 
 export const SelectedWorkSection = () => {
-  const featured = WORK_SHOWCASE.slice(0, 4);
+  const featured = WORK_SHOWCASE.slice(0, 3);
 
   return (
     <section id="selected-work" className="bg-[#F3EEE3] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Selected Work & Samples"
-          title="Crafted architectures"
-          highlight="& real deliverables."
-          description="Inspect verified career deliverables alongside studio architecture demonstrations. Every sample is honestly labeled—zero inflated metrics or borrowed client logos."
+          title="See what we build"
+          description="Explore a real career sample and studio demonstrations, with screenshots, deliverables, and case details."
           actionLabel="View All Work"
           actionTo="/work"
         />
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((item) => (
             <Link
               key={item.slug}
@@ -45,6 +44,7 @@ export const SelectedWorkSection = () => {
                     {item.title}
                   </h3>
                   <p className="text-sm text-[#57534E] leading-relaxed">{item.shortDesc}</p>
+                  <p className="text-sm text-[#57534E]"><strong className="text-[#111]">Deliverable</strong> {item.deliverables[0]}</p>
                 </div>
 
                 <div className="pt-4 border-t border-[#D8D3C9]/70 flex items-center justify-between text-xs font-semibold text-[#111111]">

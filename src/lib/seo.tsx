@@ -10,7 +10,15 @@ interface SEOProps {
   path: string;
   keywords?: string;
   jsonLd?: JsonLd[];
+  image?: { src: string; alt: string; width?: number; height?: number };
 }
+
+const defaultImage = {
+  src: '/og-image.png',
+  alt: 'Smart Scale Tech Digital Studio and Career Solutions',
+  width: 1200,
+  height: 630,
+};
 
 const DEFAULT_KEYWORDS =
   'sst, sst smart scale tech, sst hyderabad, smart scale tech, smartscaletech, smart scale tech official website, free ats resume checker, ats resume writing hyderabad, linkedin profile optimization hyderabad, web development hyderabad, final year projects hyderabad';
@@ -50,8 +58,9 @@ function syncHomeFaqSchema(isHome: boolean): void {
  * Per-route head manager. Googlebot renders client-side JS, so it reads the
  * title, description, keywords, canonical and JSON-LD this injects on mount.
  */
-export const SEO = ({ title, description, path, keywords, jsonLd = [] }: SEOProps) => {
+export const SEO = ({ title, description, path, keywords, jsonLd = [], image = defaultImage }: SEOProps) => {
   const jsonLdString = JSON.stringify(jsonLd);
+  const { src, alt, width, height } = image;
 
   useEffect(() => {
     const url = `${SITE_URL}${path}`;
@@ -66,6 +75,15 @@ export const SEO = ({ title, description, path, keywords, jsonLd = [] }: SEOProp
     setMeta('property', 'og:url', url);
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
+    const imageUrl = new URL(src, SITE_URL).href;
+    setMeta('property', 'og:image', imageUrl);
+    setMeta('property', 'og:image:alt', alt);
+    setMeta('name', 'twitter:image', imageUrl);
+    setMeta('name', 'twitter:image:alt', alt);
+    for (const [key, dimension] of [['og:image:width', width], ['og:image:height', height]] as const) {
+      if (dimension) setMeta('property', key, String(dimension));
+      else document.head.querySelector(`meta[property="${key}"]`)?.remove();
+    }
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -86,7 +104,7 @@ export const SEO = ({ title, description, path, keywords, jsonLd = [] }: SEOProp
     });
 
     return () => created.forEach((script) => script.remove());
-  }, [title, description, path, keywords, jsonLdString]);
+  }, [title, description, path, keywords, jsonLdString, src, alt, width, height]);
 
   return null;
 };
