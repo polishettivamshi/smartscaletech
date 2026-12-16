@@ -22,13 +22,13 @@ export const CourseDetailPage = () => {
 
   return (
     <main className="bg-[#F3EEE3] px-4 py-14 sm:px-6 sm:py-20">
-      <SEO title={`${course.title} | Smart Scale Tech`} description={course.summary} path={`/courses/${course.slug}`} />
+      <SEO title={`${course.title} Course | Smart Scale Tech`} description="Explore the upcoming live Python backend development course and register for first-batch updates. Covers FastAPI, REST APIs, MySQL and testing." path={`/courses/${course.slug}`} image={course.banner} />
       <div className="mx-auto max-w-6xl">
         <Link to="/courses" className="inline-flex items-center gap-2 text-sm font-semibold text-[#57534E] hover:text-[#B94414]"><ArrowLeft size={16} />All courses</Link>
 
         <header className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px] lg:items-start">
           <div className="max-w-4xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B94414]">Smart Scale Tech · Python Training</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B94414]">Upcoming first batch</p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#111] sm:text-5xl">{course.title}</h1>
             <p className="mt-3 text-xl font-semibold text-[#57534E]">{course.subtitle}</p>
             <p className="mt-5 max-w-3xl leading-relaxed text-[#57534E]">{course.overview}</p>
@@ -40,16 +40,16 @@ export const CourseDetailPage = () => {
                 ['Format', course.trainingMode],
               ].map(([label, value]) => <div key={label} className="rounded-xl border border-[#D8D3C9] bg-white p-4"><p className="text-xs font-bold uppercase tracking-wider text-[#6B6862]">{label}</p><p className="mt-1 font-semibold text-[#111]">{value}</p></div>)}
             </section>
+            <p className="mt-4 text-sm text-[#57534E]">{course.prerequisites.join(' · ')}</p>
           </div>
           <aside className="rounded-2xl border border-[#D8D3C9] bg-white p-6 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#57534E]">Current program fee</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#57534E]">Planned program fee</p>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1"><span className="text-3xl font-extrabold text-[#111]">{course.fee}</span><span className="text-sm text-[#6B6862] line-through">{course.marketFee}</span></div>
             <p className="mt-1 text-sm font-bold text-[#16845B]">{course.discount}</p>
             <p className="mt-4 flex items-center gap-2 border-t border-[#D8D3C9] pt-4 text-sm text-[#57534E]"><Users size={16} className="text-[#B94414]" />Batch size: {course.batchSize}</p>
-            <a href="https://wa.me/919000859695?text=Hi%2C%20I%E2%80%99m%20interested%20in%20the%20Python%20Backend%20Development%20course." target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#111] px-4 py-3 text-sm font-semibold text-white hover:bg-[#B94414]">Enquire about this course <ArrowRight size={16} /></a>
             <p className="mt-4 text-sm font-semibold text-[#57534E]">First batch start date pending</p>
-            <a href="#first-batch-interest" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-[#B94414] underline">
-              Notify me when the first batch opens
+            <a href="#first-batch-interest" className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#111] px-4 py-3 text-sm font-semibold text-white hover:bg-[#B94414]">
+              Register interest <ArrowRight size={16} aria-hidden="true" />
             </a>
             {course.brochureUrl && (
               <a href={course.brochureUrl} download className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#D8D3C9] px-4 py-3 text-sm font-semibold text-[#111] hover:border-[#B94414] hover:text-[#B94414]">
@@ -60,7 +60,7 @@ export const CourseDetailPage = () => {
         </header>
 
         <div className="mt-5 rounded-xl border border-[#D8D3C9] bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#B94414]">Training schedule</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-[#B94414]">Planned training schedule</p>
           <p className="mt-2 text-sm leading-relaxed text-[#57534E]">{course.schedule} The plan includes 60 training days at three instructional hours per day; timing may vary for holidays or schedule adjustments.</p>
         </div>
 
@@ -146,7 +146,7 @@ export const CourseDetailPage = () => {
           {[
             ['When does the first batch start?', 'The start date is pending. Register your interest below for a batch update.'],
             ['What is the class schedule?', course.schedule],
-            ['What is the fee and batch size?', `The current program fee is ${course.fee}. The planned batch size is ${course.batchSize}.`],
+            ['What is the fee and batch size?', `The planned program fee is ${course.fee}. The planned batch size is ${course.batchSize}.`],
             ['How do I qualify for a certificate?', 'Complete the program and meet the requirements listed in the certificate eligibility section above.'],
             ['Does the course guarantee placement?', course.careerNote],
           ].map(([question, answer]) => (
@@ -160,7 +160,7 @@ export const CourseDetailPage = () => {
         <CourseInterestForm title={course.title} slug={course.slug} />
 
         <section id="course-contact" className="mt-10 rounded-2xl bg-[#161616] p-5 text-white sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
-          <div><p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E98A61]">Questions or enrollment</p><h2 className="mt-2 text-2xl font-extrabold">Talk with SmartScaleTech about the course</h2><p className="mt-2 text-sm text-white/75">{course.trainingMode} · {course.duration}</p></div>
+          <div><h2 className="text-2xl font-extrabold">Questions about the course?</h2><p className="mt-2 text-sm text-white/75">{course.trainingMode} · {course.duration}</p></div>
           <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap lg:mt-0 lg:shrink-0">
             <a href="https://wa.me/919000859695?text=Hi%2C%20I%E2%80%99m%20interested%20in%20the%20Python%20Backend%20Development%20course." target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#D9541E] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B94414]">Ask about this course <ArrowRight size={16} /></a>
             <a

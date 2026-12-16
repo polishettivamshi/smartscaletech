@@ -15,6 +15,7 @@ export interface Course {
   title: string;
   subtitle: string;
   brochureUrl?: string;
+  banner?: { src: string; alt: string; width: number; height: number };
   duration: string;
   weeks: number;
   trainingHours: number;
@@ -42,6 +43,12 @@ export const COURSE_CATALOG: Course[] = [
   {
     slug: 'python-development',
     brochureUrl: '/brochures/SmartScaleTech_Python_Backend_Development_Brochure.pdf',
+    banner: {
+      src: '/assets/python-backend-course-banner.webp',
+      alt: 'Python Backend Development course illustration',
+      width: 1536,
+      height: 1024,
+    },
     title: 'Python Backend Development',
     subtitle: 'From Python Fundamentals to Real-World Backend Development',
     duration: '3 months',

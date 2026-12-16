@@ -1,6 +1,6 @@
 # SmartScaleTech
 
-SmartScaleTech is a digital services and career solutions website for businesses, professionals, and graduates. It includes service discovery, portfolio examples, career tools, proposal forms, and the SmartScale Studio Advisor chatbot.
+SmartScaleTech is a digital services and career solutions website for businesses, professionals, and graduates. It includes service discovery, portfolio examples, career tools, proposal forms, and the sst chatbot.
 
 🔗 **Live site:** [smartscaletech](https://smartscaletech.vercel.app)
 
@@ -10,11 +10,11 @@ SmartScaleTech is a digital services and career solutions website for businesses
 
 ## Features
 
-- Responsive landing page with a full-section hero video (`public/videos/SmartScaleTech Hero Section.mp4`).
+- Responsive landing page with a full-section hero video (`public/videos/hero-bg.mp4`).
 - Business and career service pages, project showcases, pricing, and a custom package builder.
 - Free career tools, including an ATS resume checker, LinkedIn headline generator, and job-readiness audit.
 - Website lead and service-request forms that deliver branded email through Resend.
-- SmartScale Studio Advisor chatbot with service guidance, pricing information, and WhatsApp contact.
+- sst chatbot with service guidance, pricing information, and WhatsApp contact.
 - Search metadata and prerendered HTML for public routes.
 
 ## Tech stack
@@ -83,7 +83,7 @@ The site supports Vercel deployment. Configure `GEMINI_API_KEY` and the Gmail SM
 
 - `src/components/home/` — homepage sections
 - `src/components/layout/` — shared navigation, footer, and layout elements
-- `src/components/chat/` — SmartScale Studio Advisor
+- `src/components/chat/` — sst chatbot
 - `src/components/services/` — service pages and request forms
 - `src/components/tools/` — career tools and package builder
 - `src/lib/` — shared utilities and tests

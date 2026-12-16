@@ -35,7 +35,7 @@ export function CourseInterestForm({ title, slug }: { title: string; slug: strin
       <h2 id="first-batch-heading" className="text-2xl font-extrabold text-[#111]">Notify me when the first batch opens</h2>
       <p className="mt-2 text-sm text-[#57534E]">The start date is pending. Leave your name and phone number for a batch update.</p>
       {status === 'sent' ? (
-        <p role="status" className="mt-4 font-semibold text-[#16845B]">Your interest has been registered.</p>
+        <p role="status" className="mt-4 font-semibold text-[#16845B]">Your interest has been registered. We’ll use the number you provided to share a first-batch update once the date is confirmed.</p>
       ) : (
         <form onSubmit={registerInterest} className="mt-5 max-w-xl space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -45,7 +45,7 @@ export function CourseInterestForm({ title, slug }: { title: string; slug: strin
             </label>
             <label className="grid gap-1.5 text-sm font-semibold text-[#111]">
               WhatsApp or phone number
-              <input name="phone" type="tel" autoComplete="tel" required maxLength={40} pattern="[+0-9 .\-]{7,40}" className="min-h-11 w-full rounded-lg border border-[#D8D3C9] px-3 text-base" />
+              <input name="phone" type="tel" autoComplete="tel" required maxLength={40} pattern="[+0-9 .\-]{7,40}" title="Enter 7 to 40 characters using digits, spaces, +, . or -" className="min-h-11 w-full rounded-lg border border-[#D8D3C9] px-3 text-base" />
             </label>
           </div>
           <p className="text-sm text-[#57534E]">See our <Link to="/privacy-policy" className="underline">privacy policy</Link> for how we handle your details.</p>

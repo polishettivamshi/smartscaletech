@@ -19,6 +19,8 @@ import {
 import { StatusBanner } from '../ui/StatusBanner';
 import { Button } from '../ui/Button';
 import { OfferPrice } from '../ui/OfferPrice';
+import type { StructuredServiceEntry } from '../../data/serviceCatalog';
+import { SERVICE_CATALOG } from '../../data/bundleCatalog';
 
 const SERVICE_OPTIONS = [
   { id: 'Web Development', label: 'Custom Business / SaaS Website', price: 'From ₹7,999', standardPrice: 9999, offerPrice: 7999 },
@@ -54,6 +56,7 @@ const BUDGET_OPTIONS = [
 
 interface LinkedInServiceRequestFormProps {
   initialService?: string;
+  requestedService?: StructuredServiceEntry;
   sourcePage?: string;
   onSuccess?: () => void;
   isCompact?: boolean;
@@ -61,6 +64,7 @@ interface LinkedInServiceRequestFormProps {
 
 export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProps> = ({
   initialService,
+  requestedService,
   sourcePage = '/request-service',
   onSuccess,
   isCompact = false,
@@ -69,7 +73,7 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
     name: '',
     phone: '',
     email: '',
-    service: initialService || SERVICE_OPTIONS[0].id,
+    service: requestedService?.name ?? initialService ?? SERVICE_OPTIONS[0].id,
     linkedInUrl: '',
     currentRole: '',
     companyOrCollege: '',
@@ -93,6 +97,13 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
     summary: string;
   } | null>(null);
   const [copied, setCopied] = useState(false);
+  const requestedOffer = SERVICE_CATALOG.find((service) => service.id === requestedService?.offerServiceId);
+  const serviceOptions = requestedService && !SERVICE_OPTIONS.some((option) => option.id === requestedService.name)
+    ? [{ id: requestedService.name, label: requestedService.name, price: requestedService.priceTag, standardPrice: requestedOffer?.standardPrice, offerPrice: requestedOffer?.price }, ...SERVICE_OPTIONS]
+    : SERVICE_OPTIONS;
+  const isCareerInquiry = requestedService && formData.service === requestedService.name
+    ? requestedService.vertical === 'career'
+    : /resume|linkedin|career starter/i.test(formData.service);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -209,7 +220,7 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
           {isEmailFallback ? <Mail size={28} /> : <CheckCircle2 size={30} />}
         </div>
 
-        <div className="space-y-2 max-w-lg mx-auto">
+        <div role="status" className="space-y-2 max-w-lg mx-auto">
           <h3 className="text-2xl font-extrabold text-[#111111]">
             {submittedChannel === 'whatsapp'
               ? 'Brief Ready for WhatsApp'
@@ -222,13 +233,13 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
               <>
                 Thank you, <strong className="text-[#111111]">{formData.name}</strong>. Your brief for{' '}
                 <strong className="text-[#B94414]">{formData.service}</strong> is ready—tap{' '}
-                <strong>Send via WhatsApp</strong> below if WhatsApp didn&apos;t open automatically.
+                <strong>Send via WhatsApp</strong> below if WhatsApp didn&apos;t open automatically, then send the prefilled message to the studio.
                 {emailDelivered === true && ' A copy was also emailed to our studio.'}
               </>
             ) : emailDelivered ? (
               <>
                 Thank you, <strong className="text-[#111111]">{formData.name}</strong>. Your inquiry for{' '}
-                <strong className="text-[#B94414]">{formData.service}</strong> has been emailed to our studio.
+                <strong className="text-[#B94414]">{formData.service}</strong> has been emailed to our studio. We’ll review your brief and contact you to discuss scope, timing, and pricing.
               </>
             ) : (
               <>
@@ -287,7 +298,7 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
           }}
           className="text-xs text-[#57534E] hover:text-[#111111] font-semibold underline underline-offset-4 cursor-pointer"
         >
-          Submit another inquiry
+          {isEmailFallback ? 'Edit inquiry and retry' : 'Back to inquiry form'}
         </button>
       </div>
     );
@@ -316,18 +327,22 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
         </div>
       </div>
 
-      <form onSubmit={(e) => e.preventDefault()} className="space-y-8">
+      <form onSubmit={(event) => {
+        event.preventDefault();
+        void handleSubmit('email');
+      }} className="space-y-8">
         <div className="space-y-3">
           <p className="text-xs font-extrabold uppercase tracking-wider text-[#111111]">
             1. Select Service Track <span className="text-[#B94414]">*</span>
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {SERVICE_OPTIONS.map((srv) => {
+            {serviceOptions.map((srv) => {
               const isSelected = formData.service === srv.id;
               return (
                 <button
                   key={srv.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => handleSelectService(srv.id)}
                   className={`text-left p-3.5 rounded-xl border transition-colors cursor-pointer flex items-start justify-between gap-3 ${
                     isSelected
@@ -435,7 +450,7 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
 
             <div>
               <label htmlFor="req-linkedin" className="block text-xs font-bold text-[#111111] mb-1.5">
-                LinkedIn or Website URL <span className="text-[#6B6862] font-normal">(Optional)</span>
+                {isCareerInquiry ? 'LinkedIn profile URL' : 'Website or project URL'} <span className="text-[#6B6862] font-normal">(Optional)</span>
               </label>
               <div className="relative">
                 <Linkedin
@@ -522,8 +537,8 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="req-role" className="block text-xs font-bold text-[#111111] mb-1.5 whitespace-nowrap">
-                Current Role or Business Type
+              <label htmlFor="req-role" className="block text-xs font-bold text-[#111111] mb-1.5">
+                {isCareerInquiry ? 'Current role or field of study' : 'Business or project type'}
               </label>
               <input
                 id="req-role"
@@ -531,14 +546,14 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
                 name="currentRole"
                 value={formData.currentRole}
                 onChange={handleChange}
-                placeholder="e.g. Python Dev / B.Tech Student / D2C Brand"
+                placeholder={isCareerInquiry ? 'e.g. Python developer or B.Tech student' : 'e.g. Online retail or college project'}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C9] text-sm focus:outline-none focus:ring-2 focus:ring-[#D9541E] bg-[#F3EEE3]/35"
               />
             </div>
 
             <div>
-              <label htmlFor="req-target" className="block text-xs font-bold text-[#111111] mb-1.5 whitespace-nowrap">
-                Target Goal / Role
+              <label htmlFor="req-target" className="block text-xs font-bold text-[#111111] mb-1.5">
+                {isCareerInquiry ? 'Target role' : 'Project goal'}
               </label>
               <input
                 id="req-target"
@@ -546,7 +561,7 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
                 name="targetRole"
                 value={formData.targetRole}
                 onChange={handleChange}
-                placeholder="e.g. Backend SDE-1 / Company Website Relaunch"
+                placeholder={isCareerInquiry ? 'e.g. Backend software engineer' : 'e.g. Relaunch our company website'}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D3C9] text-sm focus:outline-none focus:ring-2 focus:ring-[#D9541E] bg-[#F3EEE3]/35"
               />
             </div>
@@ -563,12 +578,12 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
             rows={3}
             value={formData.projectBrief}
             onChange={handleChange}
-            placeholder="Describe your goal, deadlines, or paste a relevant job/project link..."
+            placeholder={isCareerInquiry ? 'Share a target job posting, relevant achievements, or deadlines.' : 'Describe the work you need, key features, and any deadlines.'}
             className="w-full px-4 py-3 rounded-xl border border-[#D8D3C9] text-sm focus:outline-none focus:ring-2 focus:ring-[#D9541E] bg-[#F3EEE3]/35 resize-y"
           />
           <div>
             <label htmlFor="req-link" className="block text-xs font-bold text-[#111111] mb-1.5">
-              Resume / Brief Reference Link (Google Drive / Dropbox)
+              {isCareerInquiry ? 'Resume link (optional)' : 'Project brief or reference link (optional)'}
             </label>
             <input
               id="req-link"
@@ -598,11 +613,10 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
           </Button>
 
           <Button
-            type="button"
+            type="submit"
             variant="dark"
             size="lg"
             disabled={isSubmitting}
-            onClick={() => handleSubmit('email')}
             className="w-full sm:flex-1"
           >
             <Mail size={17} />

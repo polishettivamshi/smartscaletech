@@ -12,7 +12,8 @@ import {
 } from 'lucide-react';
 import { BUSINESS_SERVICES_LIST, CAREER_SERVICES_LIST } from '../../data/serviceCatalog';
 import { SERVICE_CATALOG } from '../../data/bundleCatalog';
-import { OfferPrice } from '../ui/OfferPrice';
+
+const servicePrice = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 
 const FREE_TOOL_LINKS = [
   {
@@ -107,16 +108,17 @@ export const Navbar = () => {
         </Link>
 
         {/* Desktop Center Navigation */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-7">
+        <div className="hidden h-full lg:flex items-center gap-4 xl:gap-7">
           {/* Services Mega Menu */}
           <div
-            className="relative"
+            className="flex h-full items-center"
             onMouseEnter={() => setOpenDropdown('services')}
             onMouseLeave={() => setOpenDropdown(null)}
           >
             <button
               type="button"
               aria-expanded={openDropdown === 'services'}
+              aria-controls={openDropdown === 'services' ? 'desktop-services-menu' : undefined}
               onClick={() =>
                 setOpenDropdown((prev) => (prev === 'services' ? null : 'services'))
               }
@@ -132,114 +134,62 @@ export const Navbar = () => {
             </button>
 
             {openDropdown === 'services' && (
-              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[680px] z-50">
-                <div className="rounded-2xl bg-white border border-[#D8D3C9] shadow-2xl p-6 grid grid-cols-2 gap-6">
-                  <div className="col-span-2">
-                    <Link
-                      to="/services"
-                      onClick={() => setOpenDropdown(null)}
-                      className="flex items-center gap-2 px-2.5 py-2.5 rounded-lg text-sm font-semibold text-[#B94414] hover:bg-[#F3EEE3]/70 transition-colors"
-                    >
-                      <ArrowRight size={13} />
-                      Browse All Services
-                    </Link>
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#57534E] pb-2.5 mb-3 border-b border-[#D8D3C9]">
-                      Business Solutions
-                    </p>
-                    <ul className="space-y-1.5">
-                      {BUSINESS_SERVICES_LIST.map((srv) => (
-                        <li key={srv.slug}>
-                          {(() => {
-                            const offer = SERVICE_CATALOG.find(
-                              (item) => item.id === srv.offerServiceId
-                            );
-                            return (
-                          <Link
-                            to={srv.canonicalPath}
-                            onClick={() => setOpenDropdown(null)}
-                            className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[#F3EEE3]/70 transition-colors group"
-                          >
-                            <span className="text-sm font-semibold text-[#111111] group-hover:text-[#B94414]">
-                              {srv.name}
-                            </span>
-                            {offer ? (
-                              <OfferPrice
-                                standardPrice={offer.standardPrice}
-                                offerPrice={offer.price}
-                                compact
-                                startingFrom
-                              />
-                            ) : (
-                              <span className="text-[11px] font-medium text-[#57534E] tabular-nums">
-                                {srv.priceTag}
-                              </span>
-                            )}
-                          </Link>
-                            );
-                          })()}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="flex flex-col justify-between">
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#57534E] pb-2.5 mb-3 border-b border-[#D8D3C9]">
-                        Career Solutions
-                      </p>
-                      <ul className="space-y-1.5">
-                        {CAREER_SERVICES_LIST.map((srv) => (
-                          <li key={srv.slug}>
-                            {(() => {
-                              const offer = SERVICE_CATALOG.find(
-                                (item) => item.id === srv.offerServiceId
-                              );
+              <div id="desktop-services-menu" className="absolute inset-x-4 top-full z-50 mx-auto max-w-[45rem]">
+                <div className="flex max-h-[calc(100dvh-5.5rem)] flex-col overflow-hidden rounded-2xl border border-[#D8D3C9] bg-white shadow-2xl">
+                  <Link
+                    to="/services"
+                    onClick={() => setOpenDropdown(null)}
+                    className="flex min-h-9 shrink-0 items-center gap-2 border-b border-[#D8D3C9] px-3 py-1.5 text-xs font-semibold text-[#B94414] hover:bg-[#F3EEE3]/70"
+                  >
+                    <ArrowRight size={15} aria-hidden="true" />
+                    Browse All Services
+                  </Link>
+                  <div className="min-h-0 overflow-y-auto overscroll-contain px-2.5 py-2">
+                    <div className="grid grid-cols-2 gap-3">
+                      {[
+                        { title: 'Business Solutions', services: BUSINESS_SERVICES_LIST, startingFrom: true },
+                        { title: 'Career Solutions', services: CAREER_SERVICES_LIST, startingFrom: false },
+                      ].map(({ title, services, startingFrom }) => (
+                        <div key={title}>
+                          <h2 className="border-b border-[#D8D3C9] px-1.5 pb-1 text-[11px] font-bold uppercase tracking-wide text-[#57534E]">{title}</h2>
+                          <ul className="divide-y divide-[#EAE3D5]">
+                            {services.map((service) => {
+                              const offer = SERVICE_CATALOG.find((item) => item.id === service.offerServiceId);
                               return (
-                            <Link
-                              to={srv.canonicalPath}
-                              onClick={() => setOpenDropdown(null)}
-                              className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[#F3EEE3]/70 transition-colors group"
-                            >
-                              <span className="text-sm font-semibold text-[#111111] group-hover:text-[#B94414]">
-                                {srv.name}
-                              </span>
-                              {offer ? (
-                                <OfferPrice
-                                  standardPrice={offer.standardPrice}
-                                  offerPrice={offer.price}
-                                  compact
-                                />
-                              ) : (
-                                <span className="text-[11px] font-medium text-[#57534E] tabular-nums">
-                                  {srv.priceTag}
-                                </span>
-                              )}
-                            </Link>
+                                <li key={service.slug}>
+                                  <Link
+                                    to={service.canonicalPath}
+                                    onClick={() => setOpenDropdown(null)}
+                                    className="grid min-h-10 grid-cols-[minmax(0,1fr)_7rem] items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-[#F3EEE3]/70 focus-visible:-outline-offset-2"
+                                  >
+                                    <span className="text-xs font-semibold leading-snug text-[#111]">{service.name}</span>{' '}
+                                    {offer ? (
+                                      <span className="grid justify-items-end gap-0.5 text-[11px] leading-tight tabular-nums">
+                                        <span className="whitespace-nowrap">
+                                          <del className="text-[#57534E]">{servicePrice.format(offer.standardPrice)}</del>{' '}
+                                          <strong className="text-[#111]">{startingFrom ? 'From ' : ''}{servicePrice.format(offer.price)}</strong>
+                                        </span>{' '}
+                                        <span className="font-medium text-[#B94414]">Save {servicePrice.format(offer.standardPrice - offer.price)}</span>
+                                      </span>
+                                    ) : (
+                                      <span className="text-right text-[11px] text-[#57534E]">{service.priceTag}</span>
+                                    )}
+                                  </Link>
+                                </li>
                               );
-                            })()}
-                          </li>
-                        ))}
-                      </ul>
+                            })}
+                          </ul>
+                        </div>
+                      ))}
                     </div>
-
-                    <div className="mt-4 pt-3 border-t border-[#D8D3C9] flex items-center justify-between text-xs">
-                      <Link
-                        to="/final-year-projects"
-                        onClick={() => setOpenDropdown(null)}
-                        className="font-semibold text-[#111111] hover:text-[#B94414]"
-                      >
-                        Final Year Projects Catalog →
-                      </Link>
-                      <Link
-                        to="/custom-package-builder"
-                        onClick={() => setOpenDropdown(null)}
-                        className="font-semibold text-[#B94414] hover:underline"
-                      >
-                        Bundle Builder
-                      </Link>
-                    </div>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap justify-between gap-x-4 gap-y-1 border-t border-[#D8D3C9] px-3 text-xs font-semibold">
+                    <Link to="/final-year-projects" onClick={() => setOpenDropdown(null)} className="inline-flex min-h-9 items-center gap-1.5 text-[#111] hover:text-[#B94414]">
+                      Final Year Projects Catalog <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                    <Link to="/custom-package-builder" onClick={() => setOpenDropdown(null)} className="inline-flex min-h-9 items-center gap-1.5 text-[#B94414] hover:underline">
+                      Bundle Builder <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -357,6 +307,7 @@ export const Navbar = () => {
             className="p-2 lg:hidden text-[#111111] hover:bg-[#EAE3D5] rounded-xl transition-colors cursor-pointer"
             aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isMenuOpen}
+            aria-controls={isMenuOpen ? 'mobile-navigation' : undefined}
           >
             {isMenuOpen ? <X size={22} /> : <MenuIcon size={22} />}
           </button>
@@ -365,7 +316,7 @@ export const Navbar = () => {
 
       {/* Mobile Drawer */}
       {isMenuOpen && (
-        <div className="lg:hidden border-t border-[#D8D3C9] bg-[#F3EEE3] max-h-[82vh] overflow-y-auto">
+        <div id="mobile-navigation" className="lg:hidden border-t border-[#D8D3C9] bg-[#F3EEE3] max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain">
           <div className="px-4 py-6 space-y-6">
             <div className="space-y-1">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#57534E] px-2 pb-1">

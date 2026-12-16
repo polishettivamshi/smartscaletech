@@ -95,6 +95,7 @@ export const ServicePage = ({ slug }: Props) => {
         title={`${entry.name} | SmartScaleTech (SST)`}
         description={entry.shortDesc}
         path={entry.canonicalPath}
+        image={{ src: previewImg, alt: previewAlt }}
         jsonLd={buildJsonLd(entry)}
       />
 
@@ -124,7 +125,7 @@ export const ServicePage = ({ slug }: Props) => {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <Link to="/request-service">
+                <Link to={`/request-service?service=${encodeURIComponent(entry.slug)}`}>
                   <Button variant="primary" size="lg">
                     Request Proposal <ArrowRight size={16} />
                   </Button>
@@ -472,7 +473,7 @@ export const ServicePage = ({ slug }: Props) => {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <Link to="/request-service">
+            <Link to={`/request-service?service=${encodeURIComponent(entry.slug)}`}>
               <Button variant="primary" size="lg" className="w-full sm:w-auto">
                 Request Proposal <ArrowRight size={16} />
               </Button>

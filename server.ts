@@ -183,7 +183,7 @@ async function startServer() {
               },
             },
           });
-          const systemInstruction = `You are the official SmartScaleTech AI Career & Service Advisor ("SmartScale AI Advisor") based in Hitech City, Hyderabad.
+          const systemInstruction = `You are the official sst chatbot for SmartScaleTech based in Hitech City, Hyderabad.
 SmartScaleTech is a premier digital branding, career engineering, and web development agency helping job seekers, students, and businesses grow.
 
 Latest Agency Details, Pricing & Tools:
@@ -293,7 +293,7 @@ Tone & Instructions:
       } else if (q.includes('hyderabad') || q.includes('location') || q.includes('office') || q.includes('hitech')) {
         reply = `SmartScaleTech is based in **Hitech City, Hyderabad** (serving Mindspace/Hyderabad candidates locally as well as professionals across India and globally online)!`;
       } else {
-        reply = `Hello! I'm your **SmartScale AI Advisor** from Hitech City, Hyderabad.\n\nI can help you explore:\n• **[Free ATS & JD Match Checker](/free-ats-resume-checker)** (Role scan + Job Description match)\n• **[Free LinkedIn Headline Generator](/linkedin-headline-generator)** & **[60-Sec Job Readiness Audit](/job-readiness-audit)**\n• **Startup Launch Bundles**: Career Starter (~~₹1,046~~ ₹899, save ₹147), Portfolio Launch (~~₹2,246~~ ₹1,999, save ₹247), Business Web (~~₹5,498~~ ₹4,999, save ₹499)\n• **[Custom Package Builder](/custom-package-builder)** (save **10%–20%** automatically)\n\nAsk me anything or tap a quick topic below!`;
+        reply = `Hello! I'm your **sst chatbot** from Hitech City, Hyderabad.\n\nI can help you explore:\n• **[Free ATS & JD Match Checker](/free-ats-resume-checker)** (Role scan + Job Description match)\n• **[Free LinkedIn Headline Generator](/linkedin-headline-generator)** & **[60-Sec Job Readiness Audit](/job-readiness-audit)**\n• **Startup Launch Bundles**: Career Starter (~~₹1,046~~ ₹899, save ₹147), Portfolio Launch (~~₹2,246~~ ₹1,999, save ₹247), Business Web (~~₹5,498~~ ₹4,999, save ₹499)\n• **[Custom Package Builder](/custom-package-builder)** (save **10%–20%** automatically)\n\nAsk me anything or tap a quick topic below!`;
       }
 
       return res.json({ reply });

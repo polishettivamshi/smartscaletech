@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  MessageSquare,
   X,
   Send,
   MessageCircle,
@@ -25,7 +24,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'init-1',
     role: 'model',
-    text: `Welcome to **SmartScale Studio Advisor**.\n\nExplore our services:\n1. **Business Solutions**: [Website Development](/services/web-development), [UI/UX Design](/services/ui-ux-design), and [AI Integrations](/services/ai-integrations).\n2. **Career Solutions**: [ATS Resume Writing](/services/resume-writing), [LinkedIn Optimization](/services/linkedin-optimization), and [Custom Bundle Builder](/custom-package-builder).\n\nPick a prompt below or ask your question directly:`,
+    text: `Welcome to **sst chatbot**.\n\nExplore our services:\n1. **Business Solutions**: [Website Development](/services/web-development), [UI/UX Design](/services/ui-ux-design), and [AI Integrations](/services/ai-integrations).\n2. **Career Solutions**: [ATS Resume Writing](/services/resume-writing), [LinkedIn Optimization](/services/linkedin-optimization), and [Custom Bundle Builder](/custom-package-builder).\n\nPick a prompt below or ask your question directly:`,
     timestamp: 'Just now',
   },
 ];
@@ -36,6 +35,12 @@ const SUGGESTIONS = [
   'Can you improve my resume?',
   'How do I build a service bundle?',
   'What AI integration services do you offer?',
+];
+
+const CHAT_LINKS = [
+  { label: 'Explore courses', to: '/courses' },
+  { label: 'Compare services', to: '/services' },
+  { label: 'Request a quote', to: '/request-service' },
 ];
 
 export const CareerAssistantBot: React.FC = () => {
@@ -60,7 +65,8 @@ export const CareerAssistantBot: React.FC = () => {
                 typeof item.timestamp === 'string'
             )
           ) {
-            return parsed;
+            const welcomeMessage = INITIAL_MESSAGES[0];
+            return parsed.map((message) => message.id === welcomeMessage.id ? welcomeMessage : message);
           }
         } catch {
           sessionStorage.removeItem('smartscale_bot_messages_v2');
@@ -75,6 +81,12 @@ export const CareerAssistantBot: React.FC = () => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+
+  const closeChat = () => {
+    setIsOpen(false);
+    window.requestAnimationFrame(() => launcherRef.current?.focus());
+  };
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -266,39 +278,54 @@ export const CareerAssistantBot: React.FC = () => {
 
   return (
     <>
-      {/* Restrained editorial launcher bottom-left */}
       {!isOpen && (
-        <div className="fixed bottom-16 left-4 sm:left-6 z-40" role="region" aria-label="SmartScale Studio Advisor">
+        <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-40 sm:bottom-32 sm:right-6" role="region" aria-label="sst chatbot">
           <button
             type="button"
+            ref={launcherRef}
+            aria-haspopup="dialog"
             onClick={() => {
               setIsOpen(true);
               setIsMinimized(false);
             }}
-            className="advisor-glow flex items-center gap-2.5 bg-dark-surface hover:bg-[#D9541E] text-white px-4 py-2.5 rounded-xl border border-white/15 transition-colors cursor-pointer"
-            aria-label="SST Chat Bot"
+            className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-dark-surface py-1.5 pl-1.5 pr-3 text-left text-white shadow-lg transition-colors hover:bg-[#38241D] cursor-pointer"
           >
-            <MessageSquare size={16} />
-            <span className="text-xs font-bold tracking-tight">SST Chat Bot</span>
+            <img
+              src="/assets/sst-robot-mascot.webp"
+              alt=""
+              width={160}
+              height={155}
+              className="h-16 w-20 rounded-xl object-fill"
+            />
+            <span className="flex flex-col gap-1">
+              <span className="text-xs font-bold tracking-tight">sst chatbot</span>
+              <span className="flex items-center gap-1.5 text-[11px] leading-none text-emerald-300">
+                <span className="size-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                Online
+              </span>
+            </span>
           </button>
         </div>
       )}
 
-      {/* Advisor Drawer / Panel */}
+      {/* Chat panel */}
       {isOpen && (
         <div
           role="dialog"
-          aria-label="SmartScale Studio Advisor"
-          className={`fixed left-4 sm:left-6 bottom-16 z-50 flex flex-col bg-white rounded-2xl shadow-2xl border border-border-hairline overflow-hidden transition-all duration-200 ${
+          aria-label="sst chatbot"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') closeChat();
+          }}
+          className={`fixed right-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:right-6 sm:bottom-32 z-50 flex flex-col bg-white rounded-2xl shadow-2xl border border-border-hairline overflow-hidden transition-all duration-200 ${
             isMinimized
               ? 'w-72 h-14'
-              : 'w-[calc(100vw-2rem)] sm:w-100 h-135 max-h-[78vh]'
+              : 'w-[calc(100vw-1.5rem)] sm:w-100 h-135 max-h-[calc(100dvh-5.5rem-env(safe-area-inset-bottom))] sm:max-h-[calc(100dvh-9rem)]'
           }`}
         >
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 bg-dark-surface text-white shrink-0">
             <div>
-              <h3 className="font-extrabold text-sm">SmartScale Studio Advisor</h3>
+              <h3 className="font-extrabold text-sm">sst chatbot</h3>
               {!isMinimized && (
                 <p className="text-[11px] text-white/65">
                   Hitech City · Scope, Pricing &amp; Tool Guide
@@ -327,10 +354,10 @@ export const CareerAssistantBot: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={closeChat}
                 className="p-1.5 hover:bg-white/10 rounded-lg hover:text-white transition-colors cursor-pointer"
-                title="Close advisor"
-                aria-label="Close advisor"
+                title="Close chatbot"
+                aria-label="Close chatbot"
               >
                 <X size={16} />
               </button>
@@ -413,8 +440,14 @@ export const CareerAssistantBot: React.FC = () => {
                 <div ref={messagesEndRef} />
               </div>
 
-              {/* Quick Starter Chips */}
-              <div className="px-3.5 py-2.5 bg-cream-subtle/70 border-t border-border-hairline overflow-x-auto flex gap-1.5 no-scrollbar">
+              <nav aria-label="Chatbot shortcuts" className="flex shrink-0 flex-wrap gap-x-3 gap-y-1 border-t border-border-hairline bg-cream-subtle/70 px-3.5 py-2">
+                {CHAT_LINKS.map(({ label, to }) => (
+                  <Link key={to} to={to} onClick={() => setIsOpen(false)} className="inline-flex min-h-8 items-center text-xs font-semibold text-[#B94414] underline underline-offset-2">
+                    {label}
+                  </Link>
+                ))}
+              </nav>
+              <div className="px-3.5 py-2.5 bg-cream-subtle/70 border-t border-border-hairline overflow-x-auto flex shrink-0 gap-1.5 no-scrollbar">
                 {SUGGESTIONS.map((sug) => (
                   <button
                     key={sug}
