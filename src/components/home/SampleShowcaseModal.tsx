@@ -14,6 +14,30 @@ import {
 import { Dialog } from '../ui/Dialog';
 import { Button } from '../ui/Button';
 import { OfferPrice } from '../ui/OfferPrice';
+import { SERVICE_CATALOG } from '../../data/bundleCatalog';
+
+const getCatalogItem = (id: string) => {
+  const item = SERVICE_CATALOG.find((service) => service.id === id);
+  if (!item) {
+    throw new Error(`Missing catalog item: ${id}`);
+  }
+  return item;
+};
+
+const ATS_RESUME_OFFER = getCatalogItem('ats-resume');
+const LINKEDIN_OFFER = getCatalogItem('linkedin-opt');
+const PORTFOLIO_OFFER = getCatalogItem('portfolio-site');
+type SampleTabId = 'fullstack' | 'fresher' | 'linkedin' | 'portfolio';
+
+const TAB_DETAILS: Record<
+  SampleTabId,
+  { label: string; offer: typeof ATS_RESUME_OFFER; startingFrom?: boolean }
+> = {
+  fullstack: { label: 'ATS Resume Writing', offer: ATS_RESUME_OFFER },
+  fresher: { label: 'ATS Resume Writing', offer: ATS_RESUME_OFFER },
+  linkedin: { label: 'LinkedIn Optimization', offer: LINKEDIN_OFFER },
+  portfolio: { label: 'Personal Portfolio', offer: PORTFOLIO_OFFER, startingFrom: true },
+};
 
 interface SampleShowcaseModalProps {
   isOpen: boolean;
@@ -26,10 +50,9 @@ export const SampleShowcaseModal = ({
   onClose,
   defaultTab = 'fullstack',
 }: SampleShowcaseModalProps) => {
-  const [activeTab, setActiveTab] = useState<'fullstack' | 'fresher' | 'linkedin' | 'portfolio'>(
-    defaultTab
-  );
+  const [activeTab, setActiveTab] = useState<SampleTabId>(defaultTab);
   const [zoomImage, setZoomImage] = useState<{ src: string; alt: string } | null>(null);
+  const activeDetail = TAB_DETAILS[activeTab];
 
   return (
     <>
@@ -73,8 +96,14 @@ export const SampleShowcaseModal = ({
                   <CheckCircle2 size={15} className="text-success shrink-0" />
                   Single-Column Plain-Text ATS Structure (Python Backend Engineer)
                 </span>
-                <span className="text-[11px] font-bold uppercase text-muted-accessible bg-white px-2.5 py-1 rounded border border-border-hairline">
-                  Real Career Sample · <OfferPrice standardPrice={299} offerPrice={239} compact />
+                <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-bold text-muted-accessible bg-white px-2.5 py-1 rounded border border-border-hairline">
+                  <span className="uppercase">Real Career Sample</span>
+                  <span aria-hidden="true">·</span>
+                  <OfferPrice
+                    standardPrice={ATS_RESUME_OFFER.standardPrice}
+                    offerPrice={ATS_RESUME_OFFER.price}
+                    compact
+                  />
                 </span>
               </div>
 
@@ -107,8 +136,14 @@ export const SampleShowcaseModal = ({
                   <CheckCircle2 size={15} className="text-[#D9541E] shrink-0" />
                   Layout Hierarchy &amp; Keyword Comparison · Studio Demonstration
                 </span>
-                <span className="text-[11px] font-bold uppercase text-muted-accessible bg-white px-2.5 py-1 rounded border border-border-hairline">
-                  ATS Resume Service
+                <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-bold text-muted-accessible bg-white px-2.5 py-1 rounded border border-border-hairline">
+                  <span className="uppercase">ATS Resume Service</span>
+                  <span aria-hidden="true">·</span>
+                  <OfferPrice
+                    standardPrice={ATS_RESUME_OFFER.standardPrice}
+                    offerPrice={ATS_RESUME_OFFER.price}
+                    compact
+                  />
                 </span>
               </div>
 
@@ -141,8 +176,14 @@ export const SampleShowcaseModal = ({
                   <Linkedin size={15} className="text-[#D9541E] shrink-0" />
                   Searchable Headline, About &amp; Banner Architecture · Studio Demonstration
                 </span>
-                <span className="text-[11px] font-bold uppercase text-muted-accessible bg-white px-2.5 py-1 rounded border border-border-hairline">
-                  LinkedIn Optimization
+                <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-bold text-muted-accessible bg-white px-2.5 py-1 rounded border border-border-hairline">
+                  <span className="uppercase">LinkedIn Optimization</span>
+                  <span aria-hidden="true">·</span>
+                  <OfferPrice
+                    standardPrice={LINKEDIN_OFFER.standardPrice}
+                    offerPrice={LINKEDIN_OFFER.price}
+                    compact
+                  />
                 </span>
               </div>
 
@@ -175,8 +216,15 @@ export const SampleShowcaseModal = ({
                   <Globe size={15} className="text-[#D9541E] shrink-0" />
                   Responsive Personal Portfolio Website · Studio Demonstration
                 </span>
-                <span className="text-[11px] font-bold uppercase text-muted-accessible bg-white px-2.5 py-1 rounded border border-border-hairline">
-                  Portfolio Launch
+                <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-bold text-muted-accessible bg-white px-2.5 py-1 rounded border border-border-hairline">
+                  <span className="uppercase">Personal Portfolio</span>
+                  <span aria-hidden="true">·</span>
+                  <OfferPrice
+                    standardPrice={PORTFOLIO_OFFER.standardPrice}
+                    offerPrice={PORTFOLIO_OFFER.price}
+                    startingFrom
+                    compact
+                  />
                 </span>
               </div>
 
@@ -204,9 +252,16 @@ export const SampleShowcaseModal = ({
         </div>
 
         <div className="px-6 py-4 bg-cream/60 border-t border-border-hairline flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="text-xs text-muted-accessible">
-            Single services start from <OfferPrice standardPrice={199} offerPrice={159} startingFrom compact /> ·
-            Turnaround in 24–48 hours.
+          <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-accessible">
+            <strong className="text-carbon">{activeDetail.label}:</strong>
+            <OfferPrice
+              standardPrice={activeDetail.offer.standardPrice}
+              offerPrice={activeDetail.offer.price}
+              startingFrom={activeDetail.startingFrom}
+              compact
+            />
+            <span aria-hidden="true">·</span>
+            <span>Est. timeline: {activeDetail.offer.turnaround}</span>
           </span>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">

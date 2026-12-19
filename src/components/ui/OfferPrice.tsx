@@ -31,11 +31,11 @@ export const OfferPrice = ({
     <span className={`inline-flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 tabular-nums ${compact ? 'text-[11px]' : 'text-sm'}`}>
       <span className={`${textColor} line-through`}>
         ₹{formatPrice(standardPrice)}
-      </span>
+      </span>{' '}
       <span className={`font-extrabold text-[#111111] ${compact ? '' : 'text-base'}`}>
         {startingFrom ? 'Starting from ' : ''}
         ₹{formatPrice(offerPrice)}
-      </span>
+      </span>{' '}
       <span className={`font-semibold ${light ? 'text-[#F06B37]' : 'text-[#111111]'}`}>
         Save ₹{formatPrice(savings)}
       </span>
