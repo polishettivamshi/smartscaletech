@@ -64,7 +64,7 @@ export const WORK_SHOWCASE: WorkCaseStudy[] = [
     image: '/assets/aistudio/UI_UX_Design_Transformation__Before_and_After_4e26727a.webp',
     imageAlt: 'Editorial business website and UI transformation demonstration by SmartScaleTech',
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'JSON-LD Schema', 'Edge CDN'],
-    timeline: '5–10 Working Days',
+    timeline: '3–5 Working Days (standard 5-page site)',
     challenge:
       'Legacy brochure templates suffer from slow mobile rendering, generic visual noise, and fragmented service navigation that loses leads before contact.',
     solution:

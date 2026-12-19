@@ -459,7 +459,7 @@ export const ATSCheckerTool = () => {
               <div>
                 <label
                   htmlFor="ats-user-name"
-                  className="block text-[11px] font-bold text-[#57534E] uppercase tracking-wider mb-1 whitespace-nowrap"
+                  className="block text-[11px] font-bold text-[#57534E] uppercase tracking-wider mb-1"
                 >
                   Your Name (Optional, to log follow-up)
                 </label>
@@ -539,18 +539,40 @@ export const ATSCheckerTool = () => {
                   <span className="text-xl font-bold text-[#9E988C]">/100</span>
                 </div>
                 <p className="mt-2 text-xs font-bold text-[#111111]">{result.grade}</p>
+                <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[#EAE3D5]">
+                  <div
+                    className={`h-full transition-all duration-500 ${
+                      result.score >= 80
+                        ? 'bg-[#16845B]'
+                        : result.score >= 60
+                          ? 'bg-[#D9541E]'
+                          : 'bg-[#C43D3D]'
+                    }`}
+                    style={{ width: `${Math.max(4, Math.min(100, result.score))}%` }}
+                  />
+                </div>
               </div>
 
               <StatusBanner tone="info">
-                Diagnostic estimate based on local keyword &amp; structure heuristics—not an
-                employer hiring guarantee.
+                Internal diagnostic estimate based on local keyword &amp; structure heuristics—not an
+                actual employer ATS score or hiring guarantee.
               </StatusBanner>
 
               {/* Sections */}
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#111111]">Standard Sections</span>
+                  <span className="font-bold text-[#111111]">
+                    Standard Sections ({result.sectionsFound.length}/5)
+                  </span>
                   <span className="text-[#57534E] tabular-nums">{result.wordCount} words</span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EAE3D5]">
+                  <div
+                    className="h-full bg-[#111111] transition-all duration-500"
+                    style={{
+                      width: `${Math.min(100, (result.sectionsFound.length / 5) * 100)}%`,
+                    }}
+                  />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {['Summary', 'Skills', 'Experience', 'Projects', 'Education'].map((sec) => {
@@ -639,12 +661,17 @@ export const ATSCheckerTool = () => {
               <div className="space-y-2.5 pt-2">
                 <a href={bookRewriteUrl} target="_blank" rel="noopener noreferrer" className="block">
                   <Button variant="primary" size="md" className="w-full">
-                    <MessageCircle size={15} /> Book Resume Review (WhatsApp)
+                    <MessageCircle size={15} /> Request Personalized Resume Review
                   </Button>
                 </a>
+                <Link to="/services/resume-writing" className="block">
+                  <Button variant="secondary" size="md" className="w-full">
+                    Explore ATS Resume Writing <ArrowRight size={14} />
+                  </Button>
+                </Link>
                 <div className="grid grid-cols-2 gap-2">
-                  <Link to="/request-service">
-                    <Button variant="secondary" size="sm" className="w-full">
+                  <Link to="/request-service?service=resume-writing">
+                    <Button variant="outline" size="sm" className="w-full">
                       Request Proposal
                     </Button>
                   </Link>

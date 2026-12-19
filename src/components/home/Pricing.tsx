@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, MessageCircle, SlidersHorizontal, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Check, MessageCircle, SlidersHorizontal, ArrowRight, ShieldCheck, Clock, Info } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { SectionHeading } from '../ui/SectionHeading';
 import { BookingModal } from './BookingModal';
@@ -14,13 +14,15 @@ const plans = [
     originalSubtotal: '1,046',
     oneTimePrice: '899',
     bundleNote: '14% Bundle Savings · Save ₹147',
+    turnaround: '24–48 hrs first draft (revisions included)',
+    revisions: 'Unlimited revisions until interview-ready',
+    limitation: 'Covers 1 target role track; password-free copy handover.',
     features: [
       'Role-Specific ATS Resume (Word + PDF)',
       'LinkedIn Profile & Headline Rewrite',
       'Naukri & Indeed Keyword Setup',
       'GitHub Profile README & Structure',
-      'Unlimited Revisions until Interview-Ready',
-      'Direct 1-on-1 Support · 24–48h Turnaround',
+      'Direct 1-on-1 Founder Support',
     ],
     popular: false,
   },
@@ -30,6 +32,9 @@ const plans = [
     originalSubtotal: '2,246',
     oneTimePrice: '1,999',
     bundleNote: '11% Bundle Savings · Save ₹247',
+    turnaround: '3–7 days (scoped before kickoff)',
+    revisions: 'Iterative review rounds included',
+    limitation: 'Custom domain fee (if purchased) is billed directly to registrar.',
     features: [
       'Custom Responsive Portfolio Website',
       'Full ATS Resume Writing Included',
@@ -42,10 +47,13 @@ const plans = [
   },
   {
     name: 'Business Web',
-    scope: 'Company Website & Technical SEO',
+    scope: '5-Page Company Website & SEO',
     originalSubtotal: '5,498',
     oneTimePrice: '4,999',
     bundleNote: '9% Bundle Savings · Save ₹499',
+    turnaround: '3–5 working days for standard five-page websites. Advanced websites, custom web applications, AI integrations and API development timelines depend on project scope and complexity.',
+    revisions: 'Milestone reviews + 30 days post-launch support',
+    limitation: 'Fixed 5-page informational scope; complex apps & SaaS scoped separately.',
     features: [
       'Up to 5 Custom Designed Responsive Pages',
       'WhatsApp Lead Capture & Inquiry Forms',
@@ -78,10 +86,10 @@ export const Pricing = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <SectionHeading
-            eyebrow="Transparent Round-Figure Pricing"
+            eyebrow="Transparent Pricing"
             title="Clear bundle packages."
             highlight="Zero hidden charges."
-            description="One-time pricing with built-in multi-service savings, or mix individual Career and Business services in our interactive estimator."
+            description="One-time INR pricing with built-in savings, or build a custom mix from individual Career and Business services."
           />
 
           <div
@@ -138,7 +146,7 @@ export const Pricing = () => {
                   </span>
                   {plan.popular && (
                     <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#D9541E] text-white">
-                      Recommended
+                      Popular Bundle
                     </span>
                   )}
                 </div>
@@ -181,9 +189,17 @@ export const Pricing = () => {
                   >
                     {plan.bundleNote}
                   </p>
+                  <p
+                    className={`mt-2 flex items-start gap-1.5 text-[11px] leading-snug ${
+                      plan.popular ? 'text-white/75' : 'text-[#57534E]'
+                    }`}
+                  >
+                    <Clock size={12} className="shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{plan.turnaround}</span>
+                  </p>
                 </div>
 
-                <ul className="mt-6 space-y-3 mb-8">
+                <ul className="mt-6 space-y-3 mb-5">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5 text-xs sm:text-sm">
                       <Check
@@ -198,6 +214,27 @@ export const Pricing = () => {
                     </li>
                   ))}
                 </ul>
+
+                <div
+                  className={`mb-6 rounded-xl p-3.5 text-[11px] leading-relaxed border ${
+                    plan.popular
+                      ? 'border-white/10 bg-white/[0.03] text-white/70'
+                      : 'border-[#EAE3D5] bg-[#F3EEE3]/40 text-[#57534E]'
+                  }`}
+                >
+                  <p>
+                    <strong className={plan.popular ? 'text-white/90' : 'text-[#111111]'}>
+                      Revisions:
+                    </strong>{' '}
+                    {plan.revisions}
+                  </p>
+                  <p className="mt-1">
+                    <strong className={plan.popular ? 'text-white/90' : 'text-[#111111]'}>
+                      Scope note:
+                    </strong>{' '}
+                    {plan.limitation}
+                  </p>
+                </div>
               </div>
 
               <div className="space-y-2.5 pt-4 border-t border-current/10">
@@ -232,16 +269,42 @@ export const Pricing = () => {
           ))}
         </div>
 
+        {/* Standalone vs. Bundle Transparency Note */}
+        <div className="mt-8 rounded-2xl border border-[#D8D3C9] bg-white/90 p-5 sm:p-6">
+          <div className="flex items-start gap-3">
+            <Info size={18} className="text-[#B94414] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="space-y-1.5 text-xs sm:text-sm text-[#57534E] leading-relaxed">
+              <p className="font-bold text-[#111111]">
+                Standalone Services vs. Fixed Bundles — How Pricing Compares
+              </p>
+              <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-xs">
+                <li>
+                  <strong className="text-[#111111]">Business Web (₹4,999) vs. Custom Web Dev (from ₹7,999):</strong>{' '}
+                  The Business Web bundle covers a fixed 5-page informational site with WhatsApp capture &amp; SEO. Custom Web/SaaS Development starts at ₹7,999 for bespoke backends, APIs, or dashboards.
+                </li>
+                <li>
+                  <strong className="text-[#111111]">Career Starter (₹899) vs. Custom Default (₹677):</strong>{' '}
+                  Career Starter includes 4 items (Resume, LinkedIn, Naukri/Indeed, and GitHub Audit). The Custom Builder opens with 3 items pre-selected (excluding GitHub Audit).
+                </li>
+                <li>
+                  <strong className="text-[#111111]">19 Studio Services / 18 Estimator Items:</strong>{' '}
+                  Naukri &amp; Indeed Optimization are offered as individual service pages and combined into one ₹239 selectable item inside the Custom Package Builder.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
         {/* Confidence strip */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-[#57534E]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#57534E]">
           <div className="flex flex-wrap items-center gap-5 font-medium">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck size={15} className="text-[#16845B]" /> One-time milestone payment
             </span>
             <span>UPI (GPay / PhonePe / Paytm)</span>
             <span className="inline-flex items-center gap-1">
-              Need single items from{' '}
-              <OfferPrice standardPrice={199} offerPrice={159} startingFrom compact />?
+              Single services from{' '}
+              <OfferPrice standardPrice={199} offerPrice={159} startingFrom compact />
             </span>
           </div>
 
@@ -249,7 +312,7 @@ export const Pricing = () => {
             to="/custom-package-builder"
             className="inline-flex items-center gap-1.5 font-bold text-[#111111] hover:text-[#B94414] underline underline-offset-4"
           >
-            <SlidersHorizontal size={13} /> Open Custom Bundle Builder (Save up to 20%){' '}
+            <SlidersHorizontal size={13} /> Open Custom Package Builder (Save up to 20%){' '}
             <ArrowRight size={13} />
           </Link>
         </div>
@@ -264,13 +327,12 @@ export const Pricing = () => {
               Need an ATS Resume + Naukri update, or Web Dev + AI Integration?
             </h3>
             <p className="text-xs sm:text-sm text-[#57534E] mt-1">
-              Configure your exact combination across 18 Business and Career services and get an
-              instant INR breakdown.
+              Configure your exact combination across 18 selectable items covering all 19 studio services and get an instant INR breakdown.
             </p>
           </div>
           <Link to="/custom-package-builder" className="shrink-0">
             <Button variant="primary" size="md">
-              Build Custom Bundle <ArrowRight size={15} />
+              Build Your Package <ArrowRight size={15} />
             </Button>
           </Link>
         </div>

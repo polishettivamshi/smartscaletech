@@ -69,8 +69,8 @@ export const SERVICE_CATALOG: CatalogService[] = [
     category: 'Career Branding',
     standardPrice: 599,
     price: 479,
-    turnaround: 'Scheduled 45 min',
-    desc: 'Technical/HR mock round with personalized feedback & Q&A notes.',
+    turnaround: '2 scheduled sessions · 90 minutes total.',
+    desc: 'Personalized technical and HR mock interviews with actionable feedback, structured answer frameworks, and practical interview preparation guidance.',
   },
   {
     id: 'salary-negotiation',
@@ -109,7 +109,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
     category: 'Web & Engineering',
     standardPrice: 9999,
     price: 7999,
-    turnaround: '5–7 days',
+    turnaround: '3–5 working days for standard five-page websites. Advanced websites, custom web applications, AI integrations and API development timelines depend on project scope and complexity.',
     desc: 'Responsive website with WhatsApp lead capture, schema & hosting setup.',
   },
   {

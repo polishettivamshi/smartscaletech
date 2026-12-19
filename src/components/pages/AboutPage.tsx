@@ -103,7 +103,7 @@ export const AboutPage = () => {
                       <Linkedin size={14} /> LinkedIn
                     </a>
                     <a
-                      href="https://wa.me/919000859695"
+                      href="https://wa.me/919000859695?text=Hello%20Vamshi%2C%20I%20would%20like%20to%20discuss%20a%20career%20or%20business%20requirement%20with%20SmartScaleTech."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"

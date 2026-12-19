@@ -82,7 +82,12 @@ export const BookingModal = ({ isOpen, onClose, planName }: BookingModalProps) =
             </p>
 
             <a
-              href={whatsappLink || 'https://wa.me/919000859695'}
+              href={
+                whatsappLink ||
+                `https://wa.me/919000859695?text=${encodeURIComponent(
+                  `Hello SmartScaleTech, I would like to discuss ${planName || 'your services'}.`
+                )}`
+              }
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-[#111111] hover:bg-[#D9541E] text-white font-semibold text-sm transition-colors"

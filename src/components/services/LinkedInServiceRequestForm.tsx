@@ -280,13 +280,18 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
           </button>
         </div>
 
-        <div className="border-t border-[#EAE3D5] pt-5 text-left max-w-lg mx-auto bg-[#F3EEE3]/50 rounded-xl p-4 text-xs space-y-1.5 text-[#57534E]">
+        <div className="border-t border-[#EAE3D5] pt-5 text-left max-w-lg mx-auto bg-[#F3EEE3]/50 rounded-xl p-4 text-xs space-y-2 text-[#57534E]">
           <p className="font-bold text-[#111111] pb-1 border-b border-[#D8D3C9]">
-            Direct Studio Contacts
+            What Happens Next
           </p>
-          <p>WhatsApp: +91 90008 59695</p>
-          <p>Email: smartscaletechforyou@gmail.com</p>
-          <p>Studio: Hitech City, Hyderabad, Telangana</p>
+          <p>1. Founder Vamshi reviews your brief directly (no third-party relays).</p>
+          <p>2. You receive clear scope, timeline, and transparent INR pricing details.</p>
+          <p>3. Work begins only after you confirm—no upfront obligation to inquire.</p>
+          <div className="pt-2 border-t border-[#D8D3C9] text-[11px] space-y-0.5">
+            <p><strong className="text-[#111111]">WhatsApp:</strong> +91 90008 59695</p>
+            <p><strong className="text-[#111111]">Email:</strong> smartscaletechforyou@gmail.com</p>
+            <p><strong className="text-[#111111]">Studio:</strong> Hitech City, Hyderabad, Telangana</p>
+          </div>
         </div>
 
         <button
@@ -473,7 +478,8 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
 
         <div className="space-y-4 pt-4 border-t border-[#EAE3D5]">
           <p className="text-xs font-extrabold uppercase tracking-wider text-[#111111]">
-            3. Context, Timeline &amp; Budget
+            3. Context, Timeline &amp; Budget{' '}
+            <span className="text-[#6B6862] font-normal">(Optional)</span>
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -619,8 +625,16 @@ export const LinkedInServiceRequestForm: React.FC<LinkedInServiceRequestFormProp
             disabled={isSubmitting}
             className="w-full sm:flex-1"
           >
-            <Mail size={17} />
-            {isSubmitting ? 'Saving...' : 'Send Brief via Email'}
+            {isSubmitting ? (
+              <span className="inline-flex items-center gap-2">
+                <span className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                Sending Brief...
+              </span>
+            ) : (
+              <>
+                <Mail size={17} /> Send Brief via Email
+              </>
+            )}
           </Button>
         </div>
 

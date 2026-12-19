@@ -194,11 +194,11 @@ export const SERVICE_SHOWCASES: ServiceShowcase[] = [
       '1-on-1 Interview Coaching with mock interviews, personalized feedback, resume tips and confidence coaching',
     badgeLabel: '1-on-1 Coaching',
     summary:
-      'Prepare, practice, and perform in technical and HR rounds with realistic mock interviews, actionable feedback, and profile alignment.',
+      'Personalized technical and HR mock interviews with actionable feedback, structured answer frameworks, and practical interview preparation guidance.',
     improvements: [
-      'Realistic 1-on-1 technical & HR mock interview sessions',
-      'Personalized answer structuring & confidence-building feedback',
-      'Resume & project storytelling alignment for top tech roles',
+      '2 personalized 1-on-1 mock interviews (1 Technical + 1 HR, 45 minutes per session)',
+      'Actionable feedback and improvement report with personalized answer frameworks',
+      'Practical interview preparation guidance (2 scheduled sessions · 90 minutes total)',
     ],
   },
   {

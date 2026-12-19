@@ -24,7 +24,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'init-1',
     role: 'model',
-    text: `Welcome to **sst chatbot**.\n\nExplore our services:\n1. **Business Solutions**: [Website Development](/services/web-development), [UI/UX Design](/services/ui-ux-design), and [AI Integrations](/services/ai-integrations).\n2. **Career Solutions**: [ATS Resume Writing](/services/resume-writing), [LinkedIn Optimization](/services/linkedin-optimization), and [Custom Bundle Builder](/custom-package-builder).\n\nPick a prompt below or ask your question directly:`,
+    text: `Welcome to **sst chatbot**.\n\nExplore our services:\n1. **Business Solutions**: [Website Development](/services/web-development), [UI/UX Design](/services/ui-ux-design), and [AI Integration](/services/ai-integration).\n2. **Career Solutions**: [ATS Resume Writing](/services/resume-writing), [LinkedIn Optimization](/services/linkedin-optimization), and [Custom Bundle Builder](/custom-package-builder).\n\nPick a prompt below or ask your question directly:`,
     timestamp: 'Just now',
   },
 ];
@@ -113,11 +113,11 @@ export const CareerAssistantBot: React.FC = () => {
     const q = textToSend.toLowerCase();
 
     if (q.includes('right for me') || q.includes('which service')) {
-      return `We serve two clear tracks:\n\n• **Businesses & Startups**: Explore [Website Development](/services/web-development), [UI/UX Design](/services/ui-ux-design), or [AI Integrations](/services/ai-integrations) for custom React/TypeScript products.\n• **Professionals & Graduates**: Start with our [Free ATS Checker](/free-ats-resume-checker), [ATS Resume Writing](/services/resume-writing), or [Final Year Projects](/final-year-projects).\n\nTell me your current goal or [Request a Free Proposal](/request-service)!`;
+      return `We serve two clear tracks:\n\n• **Businesses & Startups**: Explore [Website Development](/services/web-development), [UI/UX Design](/services/ui-ux-design), or [AI Integration](/services/ai-integration) for custom React/TypeScript products.\n• **Professionals & Graduates**: Start with our [Free ATS Checker](/free-ats-resume-checker), [ATS Resume Writing](/services/resume-writing), or [Final Year Projects](/final-year-projects).\n\nTell me your current goal or [Request a Free Proposal](/request-service)!`;
     }
 
     if (q.includes('ai integration') || q.includes('automation') || q.includes('chatbot')) {
-      return `Our **[AI Workflow & Chatbot Integration](/services/ai-integrations)** starts at ~~₹7,999~~ **₹6,399** (save **₹1,600**) in the Exclusive Startup Launch Offer.\n\nWe connect custom knowledge assistants, automated inquiry routing, and structured LLM APIs safely behind server-side endpoints with clean UI controls. [Discuss AI Integration](/request-service) directly!`;
+      return `Our **[AI Workflow & Chatbot Integration](/services/ai-integration)** starts at ~~₹7,999~~ **₹6,399** (save **₹1,600**) in the Exclusive Startup Launch Offer.\n\nWe connect custom knowledge assistants, automated inquiry routing, and structured LLM APIs safely behind server-side endpoints with clean UI controls. [Discuss AI Integration](/request-service) directly!`;
     }
 
     if (q.includes('website') || q.includes('web dev') || q.includes('how much') || q.includes('cost')) {
@@ -140,7 +140,7 @@ export const CareerAssistantBot: React.FC = () => {
       return `Explore **[Final Year Projects](/final-year-projects)**, starting from ~~₹4,999~~ **₹3,999** (save **₹1,000**), with working source code, IEEE-aligned report documentation, presentation slides, cloud demo, and 1-on-1 viva walkthrough.`;
     }
 
-    return `Ask about **[Website Development](/services/web-development)**, **[ATS Resume Writing](/services/resume-writing)**, **[AI Integrations](/services/ai-integrations)**, or use our **[Custom Bundle Builder](/custom-package-builder)**.\n\nFor direct scoping, message founder Vamshi on WhatsApp (+91 90008 59695) or [Request a Proposal](/request-service).`;
+    return `Ask about **[Website Development](/services/web-development)**, **[ATS Resume Writing](/services/resume-writing)**, **[AI Integration](/services/ai-integration)**, or use our **[Custom Bundle Builder](/custom-package-builder)**.\n\nFor direct scoping, message founder Vamshi on WhatsApp (+91 90008 59695) or [Request a Proposal](/request-service).`;
   };
 
   const handleSendMessage = async (userPrompt?: string) => {
@@ -279,7 +279,7 @@ export const CareerAssistantBot: React.FC = () => {
   return (
     <>
       {!isOpen && (
-        <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-40 sm:bottom-32 sm:right-6" role="region" aria-label="sst chatbot">
+        <div className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-3 z-40 sm:bottom-32 sm:right-6" role="region" aria-label="sst chatbot">
           <button
             type="button"
             ref={launcherRef}
@@ -288,14 +288,14 @@ export const CareerAssistantBot: React.FC = () => {
               setIsOpen(true);
               setIsMinimized(false);
             }}
-            className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-dark-surface py-1.5 pl-1.5 pr-3 text-left text-white shadow-lg transition-colors hover:bg-[#38241D] cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border border-white/15 bg-dark-surface py-1.5 pl-1.5 pr-3 text-left text-white shadow-lg transition-colors hover:bg-[#38241D] cursor-pointer"
           >
             <img
               src="/assets/sst-robot-mascot.webp"
               alt=""
               width={160}
               height={155}
-              className="h-16 w-20 rounded-xl object-fill"
+              className="h-12 w-14 sm:h-16 sm:w-20 rounded-xl object-cover"
             />
             <span className="flex flex-col gap-1">
               <span className="text-xs font-bold tracking-tight">sst chatbot</span>
@@ -415,7 +415,7 @@ export const CareerAssistantBot: React.FC = () => {
                                   )}
                                 </button>
                                 <a
-                                  href="https://wa.me/919000859695"
+                                  href="https://wa.me/919000859695?text=Hello%20SmartScaleTech%2C%20I%20would%20like%20to%20continue%20my%20inquiry%20on%20WhatsApp."
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="whatsapp-glow rounded-md px-1.5 py-1 text-success font-semibold hover:underline inline-flex items-center gap-1"
@@ -473,6 +473,7 @@ export const CareerAssistantBot: React.FC = () => {
                   <input
                     ref={inputRef}
                     type="text"
+                    aria-label="Ask sst chatbot a question"
                     maxLength={1500}
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}

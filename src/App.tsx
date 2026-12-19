@@ -21,6 +21,10 @@ import { Services } from './components/home/Services';
 import { SelectedWorkSection } from './components/home/SelectedWorkSection';
 import { ResumeComparison } from './components/home/ResumeComparison';
 import { FreeToolsSection } from './components/home/FreeToolsSection';
+import { FreeConsultationSection } from './components/home/FreeConsultationSection';
+import { FounderSection } from './components/home/FounderSection';
+import { TestimonialsSection } from './components/home/TestimonialsSection';
+import { ResourcesSection } from './components/home/ResourcesSection';
 import { HowItWorks, PrivacyPolicy, TermsOfService, RefundPolicy } from './components/home/HomeSections';
 import { Pricing } from './components/home/Pricing';
 import { FAQ } from './components/home/FAQ';
@@ -142,7 +146,11 @@ function HomePage() {
       <ResumeComparison />
       <HowItWorks />
       <FreeToolsSection />
+      <FreeConsultationSection />
       <Pricing />
+      <FounderSection />
+      <TestimonialsSection />
+      <ResourcesSection />
       <FAQ />
       <section id="project-inquiry" className="bg-[#F3EEE3] py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

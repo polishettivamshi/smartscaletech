@@ -6,9 +6,9 @@ export const Footer = () => {
   return (
     <footer id="contact" className="bg-cream-subtle/70 border-t border-border-hairline pt-16 pb-10 text-carbon">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-14 gap-10 lg:gap-12 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,1.35fr)] xl:gap-4 pb-14 border-b border-border-hairline">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1.2fr)] gap-8 xl:gap-5 pb-14 border-b border-border-hairline">
           {/* Brand Summary */}
-          <div className="md:col-span-4 xl:col-span-1 space-y-5">
+          <div className="sm:col-span-2 lg:col-span-4 xl:col-span-1 space-y-5">
             <Link to="/" className="inline-flex items-center gap-2.5">
               <img
                 src="/logo.png"
@@ -22,11 +22,11 @@ export const Footer = () => {
             </Link>
 
             <p className="text-sm text-muted-accessible leading-relaxed max-w-sm">
-              Smart Scale Tech (SST / SmartScaleTech) is a Hitech City, Hyderabad studio building custom websites, web applications, AI integrations, ATS resumes, and career assets for businesses, professionals, and graduates across India.
+              Smart Scale Tech (SST) is a Hitech City, Hyderabad studio delivering digital engineering, career branding, and practical AI automation across India.
             </p>
 
-            {/* Social Icons with accessible tooltips */}
-            <div className="flex items-center gap-3 pt-1">
+            {/* Social Icons */}
+            <div className="flex items-center gap-2.5 pt-1">
               {[
                 { Icon: Linkedin, name: 'LinkedIn', url: 'https://www.linkedin.com/company/smartscale-tech' },
                 { Icon: Instagram, name: 'Instagram', url: 'https://www.instagram.com/smartscale.tech' },
@@ -56,38 +56,82 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Courses */}
-          <div className="md:col-span-2 xl:col-span-1">
+          {/* Company */}
+          <div>
             <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-carbon mb-4">
-              Courses
-            </h2>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link to="/courses" className="text-muted-accessible hover:text-[#B94414] transition-colors">
-                  All Courses
-                </Link>
-              </li>
-              {COURSE_CATALOG.map((course) => <li key={course.slug}>
-                <Link to={`/courses/${course.slug}`} className="text-muted-accessible hover:text-[#B94414] transition-colors">
-                  {course.title}
-                </Link>
-              </li>)}
-            </ul>
-          </div>
-
-          {/* Column 1: Business Solutions */}
-          <div className="md:col-span-2 xl:col-span-1">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-carbon mb-4">
-              Business
+              Company
             </h2>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: 'Web Development', to: '/services/web-development' },
+                { label: 'About SmartScaleTech', to: '/about' },
+                { label: 'Our Work', to: '/work' },
+                { label: 'Contact Us', to: '/request-service' },
+                { label: 'Pricing & Bundles', to: '/#pricing' },
+              ].map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="text-muted-accessible hover:text-[#B94414] transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-2">
+                <a
+                  href="https://mdr-free-split.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-accessible hover:text-[#B94414] transition-colors"
+                >
+                  MDR Free Split
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Career Solutions */}
+          <div>
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-carbon mb-4">
+              Career Solutions
+            </h2>
+            <ul className="space-y-2.5 text-sm">
+              {[
+                { label: 'Resume Writing', to: '/services/resume-writing' },
+                { label: 'LinkedIn Optimization', to: '/services/linkedin-optimization' },
+                { label: 'Job Portal Optimization', to: '/services/naukri-optimization' },
+                { label: 'Indeed Optimization', to: '/services/indeed-optimization' },
+                { label: 'Interview Coaching', to: '/services/interview-coaching' },
+                { label: 'GitHub Audit', to: '/services/github-audit' },
+                { label: 'Cover Letters', to: '/services/cover-letter' },
+                { label: 'Salary Negotiation', to: '/services/salary-negotiation' },
+                { label: 'Personal Portfolio', to: '/services/personal-portfolio' },
+              ].map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="text-muted-accessible hover:text-[#B94414] transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Business Solutions */}
+          <div>
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-carbon mb-4">
+              Business Solutions
+            </h2>
+            <ul className="space-y-2.5 text-sm">
+              {[
+                { label: 'Website Development', to: '/services/web-development' },
                 { label: 'UI/UX Design', to: '/services/ui-ux-design' },
                 { label: 'AI Integration', to: '/services/ai-integration' },
                 { label: 'API Development', to: '/services/api-development' },
                 { label: 'Cloud & DevOps', to: '/services/cloud-devops' },
-                { label: 'SEO & Growth', to: '/services/seo-growth' },
+                { label: 'Digital Marketing', to: '/services/seo-growth' },
                 { label: 'Content Strategy', to: '/services/content-strategy' },
                 { label: 'Ad Campaigns', to: '/services/ad-campaigns' },
                 { label: 'Brand Identity', to: '/services/brand-identity' },
@@ -104,51 +148,53 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 2: Services Solutions */}
-          <div className="md:col-span-2 xl:col-span-1">
+          {/* Education */}
+          <div>
             <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-carbon mb-4">
-              Services
+              Education
             </h2>
             <ul className="space-y-2.5 text-sm">
-              {[
-                { label: 'ATS Resume Writing', to: '/services/resume-writing' },
-                { label: 'LinkedIn Optimization', to: '/services/linkedin-optimization' },
-                { label: 'Naukri Optimization', to: '/services/naukri-optimization' },
-                { label: 'Indeed Optimization', to: '/services/indeed-optimization' },
-                { label: 'Interview Coaching', to: '/services/interview-coaching' },
-                { label: 'GitHub Audit', to: '/services/github-audit' },
-                { label: 'Cover Letters', to: '/services/cover-letter' },
-                { label: 'Salary Negotiation', to: '/services/salary-negotiation' },
-                { label: 'Personal Portfolios', to: '/services/personal-portfolio' },
-                { label: 'Final Year Projects', to: '/final-year-projects' },
-              ].map((item) => (
-                <li key={item.to}>
+              {COURSE_CATALOG.map((course) => (
+                <li key={course.slug}>
                   <Link
-                    to={item.to}
+                    to={`/courses/${course.slug}`}
                     className="text-muted-accessible hover:text-[#B94414] transition-colors"
                   >
-                    {item.label}
+                    {course.title}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/final-year-projects"
+                  className="text-muted-accessible hover:text-[#B94414] transition-colors"
+                >
+                  Final Year Project Guidance
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/courses"
+                  className="text-muted-accessible hover:text-[#B94414] transition-colors"
+                >
+                  All Courses
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Column 3: Free Tools & Studio */}
-          <div className="md:col-span-2 xl:col-span-1">
+          {/* Free Tools */}
+          <div>
             <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-carbon mb-4">
-              Tools &amp; Studio
+              Free Tools
             </h2>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: 'Free Tools Hub', to: '/tools' },
-                { label: 'Free ATS Checker', to: '/free-ats-resume-checker' },
-                { label: 'Headline Generator', to: '/linkedin-headline-generator' },
+                { label: 'ATS Resume Checker', to: '/free-ats-resume-checker' },
+                { label: 'LinkedIn Headline Generator', to: '/linkedin-headline-generator' },
                 { label: 'Job Readiness Audit', to: '/job-readiness-audit' },
-                { label: 'Bundle Builder', to: '/custom-package-builder' },
-                { label: 'Selected Work', to: '/work' },
-                { label: 'About Studio', to: '/about' },
-                { label: 'Request Proposal', to: '/request-service' },
+                { label: 'Custom Package Builder', to: '/custom-package-builder' },
+                { label: 'All Free Tools', to: '/tools' },
               ].map((item) => (
                 <li key={item.to}>
                   <Link
@@ -162,55 +208,37 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 4: Products */}
-          <div className="md:col-span-2 xl:col-span-1">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-carbon mb-4">
-              Our Products
-            </h2>
-            <ul className="space-y-2.5 text-sm">
-              {[
-                { label: 'MDR Free Split', url: 'https://mdr-free-split.vercel.app/' },
-              ].map((item) => (
-                <li key={item.url}>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-accessible hover:text-[#B94414] transition-colors"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 5: Direct Contact */}
-          <div className="md:col-span-2 xl:col-span-1">
+          {/* Contact */}
+          <div>
             <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-carbon mb-4">
               Contact
             </h2>
             <ul className="space-y-3 text-xs sm:text-sm text-muted-accessible">
-              <li className="flex items-start gap-2.5 xl:whitespace-nowrap">
+              <li className="flex items-start gap-2.5">
                 <Mail size={15} className="text-[#B94414] shrink-0 mt-0.5" />
                 <a
                   href="mailto:smartscaletechforyou@gmail.com"
-                  className="hover:text-carbon break-all xl:break-normal"
+                  className="hover:text-carbon break-all"
                 >
                   smartscaletechforyou@gmail.com
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 xl:whitespace-nowrap">
+              <li className="flex items-start gap-2.5">
                 <Phone size={15} className="text-[#B94414] shrink-0 mt-0.5" />
-                <a href="tel:+919000859695" className="hover:text-carbon tabular-nums">
+                <a
+                  href="https://wa.me/919000859695?text=Hello%20SmartScaleTech%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20services."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-carbon tabular-nums"
+                >
                   +91 90008 59695
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 xl:whitespace-nowrap">
+              <li className="flex items-start gap-2.5">
                 <MapPin size={15} className="text-[#B94414] shrink-0 mt-0.5" />
-                <span className="min-w-0">Hitech City, Hyderabad, Telangana, India</span>
+                <span>Hitech City, Hyderabad, India</span>
               </li>
-              <li className="pt-1 text-xs font-semibold text-carbon xl:whitespace-nowrap">
+              <li className="pt-1 text-xs font-semibold text-carbon">
                 Mon–Sat · 9:00 AM – 9:00 PM IST
               </li>
             </ul>

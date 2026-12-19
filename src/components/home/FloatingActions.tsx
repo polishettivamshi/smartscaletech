@@ -30,7 +30,7 @@ export const FloatingActions = () => {
       )}
 
       <a
-        href="https://wa.me/919000859695"
+        href="https://wa.me/919000859695?text=Hello%20SmartScaleTech%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20services."
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-glow grid size-12 place-items-center rounded-full bg-[#128553] text-white transition-colors hover:bg-[#0E7046]"

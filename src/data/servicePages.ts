@@ -33,7 +33,7 @@ export const servicePages: Record<string, ServicePageData> = {
     slug: 'ats-resume-writing-hyderabad',
     title: 'ATS Resume Writing Services in Hyderabad | SmartScaleTech',
     metaDescription:
-      'Professional ATS resume writing in Hyderabad. Keyword-optimised resumes that clear applicant tracking systems. First draft in 3-5 days, unlimited revisions.',
+      'Professional ATS resume writing in Hyderabad. Keyword-optimised resumes that clear applicant tracking systems. First draft in 24–48 hrs, unlimited revisions.',
     badge: 'Career Services',
     h1: 'ATS Resume Writing Services',
     h1Highlight: 'in Hyderabad',
@@ -79,7 +79,7 @@ export const servicePages: Record<string, ServicePageData> = {
         desc: 'We compare your experience against what the ATS and the recruiter are actually filtering for.',
       },
       {
-        title: 'First draft in 3-5 days',
+        title: 'First draft in 24–48 hrs',
         desc: 'You receive a rewritten, ATS-tested resume as an editable file.',
       },
       {
@@ -120,7 +120,7 @@ export const servicePages: Record<string, ServicePageData> = {
       },
       {
         q: 'How long until I get my resume?',
-        a: 'First draft within 3-5 business days. Revisions usually turn around in 24-48 hours.',
+        a: 'First draft within 24–48 hrs. Revisions usually turn around in 24–48 hrs.',
       },
     ],
     related: [
@@ -200,7 +200,7 @@ export const servicePages: Record<string, ServicePageData> = {
       },
       {
         title: 'Remote and fast',
-        desc: 'Based in Hitech City, working with candidates across India. Most profiles are rewritten within three working days.',
+        desc: 'Based in Hitech City, working with candidates across India. Most profiles are rewritten within 24–48 hrs.',
       },
     ],
     pricingTitle: 'Pricing',
@@ -209,7 +209,7 @@ export const servicePages: Record<string, ServicePageData> = {
     faqs: [
       {
         q: 'How long does LinkedIn optimization take?',
-        a: 'Most profiles are rewritten within three working days of receiving your current profile and your target roles.',
+        a: 'Most profiles are rewritten within 24–48 hrs of receiving your current profile and your target roles.',
       },
       {
         q: 'Do you write the profile or just advise?',
@@ -310,7 +310,7 @@ export const servicePages: Record<string, ServicePageData> = {
     faqs: [
       {
         q: 'How long does a business website take?',
-        a: 'A five-page business site typically takes 10-15 working days from kickoff, depending on how quickly content and feedback arrive.',
+        a: '3–5 working days for standard five-page websites. Advanced websites, custom web applications, AI integrations and API development timelines depend on project scope and complexity.',
       },
       {
         q: 'Do you use WordPress?',

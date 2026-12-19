@@ -443,7 +443,7 @@ export const LinkedInHeadlineGeneratorPage = () => {
               <div className="flex flex-wrap gap-2.5 shrink-0">
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                   <Button variant="primary" size="md">
-                    <MessageCircle size={15} /> Discuss on WhatsApp
+                    <MessageCircle size={15} /> Discuss My Career Profile
                   </Button>
                 </a>
                 <Link to="/services/linkedin-optimization">
@@ -452,7 +452,7 @@ export const LinkedInHeadlineGeneratorPage = () => {
                     size="md"
                     className="border-white/25 text-white hover:bg-white/10"
                   >
-                    Details <ArrowRight size={14} />
+                    Explore Complete LinkedIn Optimization <ArrowRight size={14} />
                   </Button>
                 </Link>
               </div>

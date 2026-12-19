@@ -86,26 +86,32 @@ export const ResumeComparison = () => {
               </div>
 
               {/* Clean Benchmark Comparison */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-4 rounded-xl bg-white border border-[#D8D3C9]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#C43D3D] block">
-                    Before
-                  </span>
-                  <span className="text-2xl font-extrabold text-[#111111] tabular-nums mt-0.5 block">
-                    {active.beforeScore}
-                  </span>
-                  <span className="text-[11px] text-[#57534E]">{active.metricLabel}</span>
-                </div>
+              <div className="space-y-2">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="p-4 rounded-xl bg-white border border-[#D8D3C9]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#C43D3D] block">
+                      Before (Baseline)
+                    </span>
+                    <span className="text-2xl font-extrabold text-[#111111] tabular-nums mt-0.5 block">
+                      {active.beforeScore}
+                    </span>
+                    <span className="text-[11px] text-[#57534E]">{active.metricLabel}</span>
+                  </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#16845B]/40">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#16845B] block">
-                    Target Benchmark
-                  </span>
-                  <span className="text-2xl font-extrabold text-[#16845B] tabular-nums mt-0.5 block">
-                    {active.afterScore}
-                  </span>
-                  <span className="text-[11px] text-[#57534E]">{active.metricLabel}</span>
+                  <div className="p-4 rounded-xl bg-white border border-[#16845B]/40">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#16845B] block">
+                      After (Estimate)
+                    </span>
+                    <span className="text-2xl font-extrabold text-[#16845B] tabular-nums mt-0.5 block">
+                      {active.afterScore}
+                    </span>
+                    <span className="text-[11px] text-[#57534E]">{active.metricLabel}</span>
+                  </div>
                 </div>
+                <p className="text-[11px] text-[#57534E] leading-snug">
+                  Internal Diagnostic Estimate based on structure and keyword coverage—not a
+                  guarantee of interviews, rankings, or commercial outcomes.
+                </p>
               </div>
 
               {/* Key Structural Changes */}

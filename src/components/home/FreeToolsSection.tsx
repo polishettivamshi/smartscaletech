@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   FileSearch,
+  Target,
   Linkedin,
   ShieldCheck,
   SlidersHorizontal,
@@ -10,35 +11,43 @@ import { SectionHeading } from '../ui/SectionHeading';
 
 const TOOLS = [
   {
-    title: 'ATS Resume & JD Matcher',
-    tag: 'Free · Client-Side',
-    desc: 'Upload a text resume or paste any live Job Description to uncover missing technical keywords and formatting gaps.',
+    title: 'ATS Resume Checker',
+    tag: 'Free · Browser-Side',
+    desc: 'Check standard resume headings, measurable bullets, and role-level keyword signals locally with no account required.',
     to: '/free-ats-resume-checker',
-    cta: 'Open ATS Checker',
+    cta: 'Check Resume',
     icon: FileSearch,
   },
   {
+    title: 'Resume & JD Matcher',
+    tag: 'Free · Keyword Audit',
+    desc: 'Compare your resume against any live job description to spot missing technical skills and phrase gaps quickly.',
+    to: '/free-ats-resume-checker',
+    cta: 'Match Against JD',
+    icon: Target,
+  },
+  {
     title: 'LinkedIn Headline Generator',
-    tag: '220-Char Ready · Free',
+    tag: 'Free · 220-Char Ready',
     desc: 'Generate recruiter-searchable LinkedIn & Naukri headlines plus a structured About draft matched to your stack.',
     to: '/linkedin-headline-generator',
     cta: 'Generate Headlines',
     icon: Linkedin,
   },
   {
-    title: '60-Second Job Readiness Audit',
-    tag: '6 Checkpoints · Free',
+    title: 'Job Readiness Audit',
+    tag: 'Free · 6 Checkpoints',
     desc: 'Score your overall resume, LinkedIn, GitHub, and interview readiness in one minute to find the biggest bottleneck.',
     to: '/job-readiness-audit',
     cta: 'Run Readiness Audit',
     icon: ShieldCheck,
   },
   {
-    title: 'Custom Bundle Builder',
-    tag: 'Save 10% – 20%',
+    title: 'Custom Package Builder',
+    tag: 'Free Estimator · 10–20% Off',
     desc: 'Pick individual Business Web or Career services with live add-ons and automatic multi-service bundle discounts.',
     to: '/custom-package-builder',
-    cta: 'Build Custom Bundle',
+    cta: 'Build Custom Package',
     icon: SlidersHorizontal,
   },
 ];
@@ -56,28 +65,28 @@ export const FreeToolsSection = () => {
           actionTo="/tools"
         />
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {TOOLS.map((tool) => (
             <Link
-              key={tool.to}
+              key={tool.title}
               to={tool.to}
-              className="group p-6 rounded-2xl bg-[#F3EEE3]/45 border border-[#D8D3C9] hover:bg-white hover:border-[#111111]/40 transition-all flex flex-col justify-between gap-6"
+              className="group p-5 rounded-2xl bg-[#F3EEE3]/45 border border-[#D8D3C9] hover:bg-white hover:border-[#111111]/40 transition-all flex flex-col justify-between gap-5"
             >
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="h-10 w-10 rounded-xl bg-white border border-[#D8D3C9] text-[#111111] flex items-center justify-center group-hover:border-[#D9541E] group-hover:text-[#D9541E] transition-colors">
+                  <div className="h-10 w-10 rounded-xl bg-white border border-[#D8D3C9] text-[#111111] flex items-center justify-center group-hover:border-[#D9541E] group-hover:text-[#D9541E] transition-colors shrink-0">
                     <tool.icon size={18} />
                   </div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#57534E]">
-                    {tool.tag}
-                  </span>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-extrabold text-[#111111] group-hover:text-[#D9541E] transition-colors">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#B94414] block mb-1">
+                    {tool.tag}
+                  </span>
+                  <h3 className="text-base font-extrabold text-[#111111] group-hover:text-[#D9541E] transition-colors leading-snug">
                     {tool.title}
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-[#57534E] leading-relaxed">
+                  <p className="mt-2 text-xs leading-relaxed text-[#57534E]">
                     {tool.desc}
                   </p>
                 </div>

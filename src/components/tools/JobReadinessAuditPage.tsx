@@ -100,7 +100,7 @@ const QUESTIONS: Question[] = [
     recommendation:
       'Run structured mock rounds covering project architecture decisions and offer benchmarking before final loops.',
     fixService: 'Mock Interview Coaching',
-    fixRoute: '/services/interview-preparation',
+    fixRoute: '/services/interview-coaching',
     options: [
       { label: 'Practiced mock rounds & prepared crisp project walkthroughs', score: 15 },
       { label: 'Confident technically, less structured on HR & architecture stories', score: 8 },
@@ -284,6 +284,22 @@ export const JobReadinessAuditPage = () => {
                     <span className="text-xl font-bold text-[#9E988C]">/100</span>
                   </div>
                   <p className="mt-2 text-xs font-bold text-[#111111]">{tier.label}</p>
+                  <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-[#EAE3D5]">
+                    <div
+                      className={`h-full transition-all duration-500 ${
+                        totalScore >= 85
+                          ? 'bg-[#16845B]'
+                          : totalScore >= 65
+                            ? 'bg-[#D9541E]'
+                            : 'bg-[#C43D3D]'
+                      }`}
+                      style={{ width: `${Math.max(4, Math.min(100, totalScore))}%` }}
+                    />
+                  </div>
+                  <p className="mt-3 text-[11px] leading-snug text-[#57534E]">
+                    Internal self-assessment estimate to prioritize preparation—not a hiring or
+                    shortlist guarantee.
+                  </p>
                 </div>
 
                 {bottlenecks.length > 0 ? (
@@ -326,9 +342,14 @@ export const JobReadinessAuditPage = () => {
                       <MessageCircle size={15} /> Review Gaps on WhatsApp
                     </Button>
                   </a>
-                  <Link to="/custom-package-builder" className="block">
+                  <Link to="/services?track=career" className="block">
                     <Button variant="secondary" size="md" className="w-full">
-                      Customize Service Bundle <ArrowRight size={14} />
+                      Explore Relevant Career Solutions <ArrowRight size={14} />
+                    </Button>
+                  </Link>
+                  <Link to="/custom-package-builder" className="block">
+                    <Button variant="outline" size="md" className="w-full">
+                      Build My Career Package <ArrowRight size={14} />
                     </Button>
                   </Link>
                 </div>

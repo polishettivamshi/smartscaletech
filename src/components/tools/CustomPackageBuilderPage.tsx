@@ -219,6 +219,39 @@ export const CustomPackageBuilderPage = () => {
           </p>
         </div>
 
+        {/* Visual 6-Step Progress Indicator */}
+        <ol
+          aria-label="Bundle builder steps"
+          className="mb-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"
+        >
+          {[
+            { num: '01', label: 'Audience Track', done: true },
+            { num: '02', label: 'Core Services', done: totals.selectedServices.length > 0 },
+            { num: '03', label: 'Add-Ons', done: selectedAddonIds.length > 0 },
+            { num: '04', label: 'Timeline', done: Boolean(timeline) },
+            { num: '05', label: 'Review Quote', done: totals.selectedServices.length > 0 },
+            { num: '06', label: 'Dispatch', done: Boolean(dispatchSuccess) },
+          ].map((step) => (
+            <li
+              key={step.num}
+              className={`rounded-xl border px-3 py-2.5 text-xs flex items-center gap-2 ${
+                step.done
+                  ? 'bg-white border-[#111111]/35 text-[#111111]'
+                  : 'bg-[#F3EEE3]/60 border-[#D8D3C9] text-[#57534E]'
+              }`}
+            >
+              <span
+                className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${
+                  step.done ? 'bg-[#16845B] text-white' : 'bg-[#EAE3D5] text-[#57534E]'
+                }`}
+              >
+                {step.done ? <Check size={11} strokeWidth={3} /> : step.num}
+              </span>
+              <span className="font-bold truncate">{step.label}</span>
+            </li>
+          ))}
+        </ol>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: 6 Steps */}
           <div className="lg:col-span-8 space-y-8">
@@ -269,6 +302,11 @@ export const CustomPackageBuilderPage = () => {
                   </button>
                 ))}
               </div>
+              <p className="text-[11px] leading-relaxed text-[#57534E]">
+                18 selectable items cover all 19 studio services (Naukri &amp; Indeed optimization
+                are combined into one item). The default 3-item pre-selection (₹677) excludes the
+                GitHub Audit included in the 4-item Career Starter bundle (₹899).
+              </p>
             </section>
 
             {/* Step 2: Select Core Services */}
@@ -716,43 +754,45 @@ export const CustomPackageBuilderPage = () => {
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-2.5">
           <button
             type="button"
             onClick={() => setMobileDrawerOpen((v) => !v)}
-            className="text-left flex items-center gap-2 cursor-pointer"
+            className="text-left flex items-center gap-1.5 cursor-pointer min-w-0"
+            aria-expanded={mobileDrawerOpen}
           >
-            <div>
-              <span className="text-[10px] uppercase tracking-wider text-white/60 block">
+            <div className="min-w-0">
+              <span className="text-[10px] uppercase tracking-wider text-white/65 block truncate">
                 {totals.selectedServices.length} items · {Math.round(totals.discountRate * 100)}% off
               </span>
-              <span className="text-lg font-extrabold tabular-nums">
-                <span className="block text-xs text-white/50 line-through">
-                  ₹{(totals.finalTotal + totals.totalSavings).toLocaleString('en-IN')}
+              <span className="flex items-baseline gap-1.5 tabular-nums">
+                <span className="text-lg font-extrabold text-white">
+                  ₹{totals.finalTotal.toLocaleString('en-IN')}
                 </span>
-                ₹{totals.finalTotal.toLocaleString('en-IN')}
-                <span className="block text-[10px] text-[#F06B37]">
-                  Save ₹{totals.totalSavings.toLocaleString('en-IN')}
-                </span>
+                {totals.totalSavings > 0 && (
+                  <span className="text-[11px] text-white/55 line-through">
+                    ₹{(totals.finalTotal + totals.totalSavings).toLocaleString('en-IN')}
+                  </span>
+                )}
               </span>
             </div>
-            {mobileDrawerOpen ? <ChevronDown size={16} /> : <ChevronUp size={16} />}
+            {mobileDrawerOpen ? <ChevronDown size={16} className="shrink-0" /> : <ChevronUp size={16} className="shrink-0" />}
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3.5 py-2.5 rounded-xl bg-[#D9541E] text-white text-xs font-bold"
+              className="px-3 py-2.5 rounded-xl bg-[#D9541E] text-white text-xs font-bold whitespace-nowrap"
             >
-              WhatsApp Quote
+              WhatsApp
             </a>
             <button
               type="button"
               disabled={totals.selectedServices.length === 0}
               onClick={() => setIsPaymentOpen(true)}
-              className="px-3.5 py-2.5 rounded-xl border border-white/25 text-white text-xs font-bold disabled:opacity-40"
+              className="px-3 py-2.5 rounded-xl border border-white/25 text-white text-xs font-bold disabled:opacity-40 whitespace-nowrap"
             >
               Pay UPI
             </button>

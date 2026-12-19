@@ -24,7 +24,7 @@ const FAQS: (AccordionItemData & { category: Exclude<FaqCategory, 'All'> })[] = 
     category: 'Business',
     question: 'How long does a business website or custom web app take?',
     answer:
-      'Focused business websites typically launch within 5 to 10 working days depending on page count and content readiness. Custom web apps, APIs, or AI workflow integrations are scoped by milestone before work begins.',
+      '3–5 working days for standard five-page websites. Advanced websites, custom web applications, AI integrations and API development timelines depend on project scope and complexity.',
   },
   {
     category: 'Career',
@@ -36,7 +36,7 @@ const FAQS: (AccordionItemData & { category: Exclude<FaqCategory, 'All'> })[] = 
     category: 'Career',
     question: 'How fast are career profiles and resumes delivered?',
     answer:
-      'Your first structured ATS resume or LinkedIn draft arrives within 24–48 hours, followed by unlimited iterative refinements until you are confident in every bullet.',
+      'Your first structured ATS resume or LinkedIn draft arrives within 24–48 hrs, followed by unlimited iterative refinements until you are confident in every bullet.',
   },
   {
     category: 'Career',

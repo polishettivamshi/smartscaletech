@@ -12,7 +12,6 @@ import {
 import { SEO, SITE_URL } from '../../lib/seo';
 import {
   resolveServiceEntry,
-  WHATSAPP_URL,
   StructuredServiceEntry,
 } from '../../data/serviceCatalog';
 import { SERVICE_CATALOG } from '../../data/bundleCatalog';
@@ -54,7 +53,9 @@ const buildJsonLd = (entry: StructuredServiceEntry) => {
       availableChannel: {
         '@type': 'ServiceChannel',
         servicePhone: { '@type': 'ContactPoint', telephone: PHONE },
-        serviceUrl: WHATSAPP_URL,
+        serviceUrl: `https://wa.me/919000859695?text=${encodeURIComponent(
+          `Hello SmartScaleTech, I'm interested in your ${entry.name} service. Could you please share more details?`
+        )}`,
       },
     },
     {
@@ -88,6 +89,15 @@ export const ServicePage = ({ slug }: Props) => {
   const displayOffer = offer
     ? { standardPrice: offer.standardPrice, offerPrice: offer.price }
     : entry.priceOffer;
+  const serviceWhatsAppText =
+    entry.slug === 'resume-writing' || entry.slug === 'ats-resume-writing-hyderabad'
+      ? "Hello SmartScaleTech, I'm interested in your ATS Resume Writing service. Could you please share more details?"
+      : entry.slug === 'linkedin-optimization' || entry.slug === 'linkedin-profile-optimization-hyderabad'
+        ? 'Hello SmartScaleTech, I would like to improve my LinkedIn profile. Please share the available service details.'
+        : entry.slug === 'web-development' || entry.slug === 'web-development-hyderabad'
+          ? 'Hello SmartScaleTech, I would like to discuss a website development project for my business.'
+          : `Hello SmartScaleTech, I'm interested in your ${entry.name} service. Could you please share more details?`;
+  const serviceWhatsAppUrl = `https://wa.me/919000859695?text=${encodeURIComponent(serviceWhatsAppText)}`;
 
   return (
     <main className="bg-[#F3EEE3] text-[#111111]">
@@ -130,7 +140,7 @@ export const ServicePage = ({ slug }: Props) => {
                     Request Proposal <ArrowRight size={16} />
                   </Button>
                 </Link>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <a href={serviceWhatsAppUrl} target="_blank" rel="noopener noreferrer">
                   <Button variant="secondary" size="lg">
                     <MessageCircle size={16} /> WhatsApp Direct
                   </Button>
@@ -164,13 +174,43 @@ export const ServicePage = ({ slug }: Props) => {
               <p className="mt-2 text-xs text-[#57534E] leading-relaxed">
                 {displayOffer ? 'Exclusive Startup Launch Offer · 20% OFF' : entry.pricingSummary}
               </p>
-              <div className="mt-4 pt-4 border-t border-[#EAE3D5] flex items-center justify-between text-xs font-semibold text-[#111111]">
-                <span>Hitech City &amp; Remote</span>
+              <div className="mt-4 pt-4 border-t border-[#EAE3D5] space-y-2.5 text-xs">
+                {offer?.turnaround && (
+                  <div
+                    className={
+                      offer.turnaround.length > 35
+                        ? 'space-y-1 text-[#57534E]'
+                        : 'flex items-center justify-between gap-2 text-[#57534E]'
+                    }
+                  >
+                    <span className="shrink-0">Typical timeline</span>
+                    <span className="font-bold text-[#111111] leading-snug">{offer.turnaround}</span>
+                  </div>
+                )}
+                <div className="flex items-center justify-between font-semibold text-[#111111]">
+                  <span>Hitech City &amp; Remote</span>
+                  <Link
+                    to="/custom-package-builder"
+                    className="text-[#B94414] hover:underline underline-offset-4"
+                  >
+                    Bundle &amp; Save →
+                  </Link>
+                </div>
                 <Link
-                  to="/custom-package-builder"
-                  className="text-[#111111] hover:underline underline-offset-4"
+                  to={
+                    entry.slug.includes('linkedin')
+                      ? '/linkedin-headline-generator'
+                      : entry.vertical === 'career'
+                        ? '/free-ats-resume-checker'
+                        : '/tools'
+                  }
+                  className="block pt-2 border-t border-[#EAE3D5] font-semibold text-[#57534E] hover:text-[#111111]"
                 >
-                  Bundle &amp; Save →
+                  {entry.slug.includes('linkedin')
+                    ? 'Try Free Headline Generator →'
+                    : entry.vertical === 'career'
+                      ? 'Try Free ATS Resume Checker →'
+                      : 'Explore Free Studio Tools →'}
                 </Link>
               </div>
             </div>
@@ -478,7 +518,7 @@ export const ServicePage = ({ slug }: Props) => {
                 Request Proposal <ArrowRight size={16} />
               </Button>
             </Link>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            <a href={serviceWhatsAppUrl} target="_blank" rel="noopener noreferrer">
               <Button
                 variant="outline"
                 size="lg"

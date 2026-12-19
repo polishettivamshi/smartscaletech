@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Eye } from 'lucide-react';
+import { ArrowRight, Eye, ShieldCheck } from 'lucide-react';
 
 interface HeroProps {
   onOpenSamples?: () => void;
@@ -24,7 +24,7 @@ export const Hero = ({ onOpenSamples }: HeroProps = {}) => {
   }, []);
 
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden bg-[#F3EEE3] py-10 sm:min-h-[calc(100svh-5rem)] sm:py-14 lg:py-20">
+    <section className="relative isolate flex min-h-[calc(100svh-7rem)] items-center overflow-hidden bg-[#F3EEE3] py-12 sm:py-16 lg:py-22">
       <img
         src={HERO_POSTER_SRC}
         alt=""
@@ -32,7 +32,7 @@ export const Hero = ({ onOpenSamples }: HeroProps = {}) => {
         loading="eager"
         decoding="sync"
         fetchPriority="high"
-        className="absolute inset-0 -z-30 h-full w-full object-cover"
+        className="absolute inset-0 -z-30 h-full w-full object-cover object-center"
       />
       {showVideo && (
         <video
@@ -46,51 +46,78 @@ export const Hero = ({ onOpenSamples }: HeroProps = {}) => {
           preload="none"
           disablePictureInPicture
           onError={() => setShowVideo(false)}
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
       )}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#F3EEE3]/25" />
-      <div className="relative mx-0 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl space-y-5 rounded-3xl border border-white/50 bg-white/45 p-4 shadow-xl backdrop-blur-sm sm:p-6 lg:p-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#57534E]">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#F3EEE3]/85 via-[#F3EEE3]/45 to-[#F3EEE3]/15"
+      />
+
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl space-y-5 rounded-3xl border border-[#D8D3C9]/90 bg-[#F3EEE3]/85 p-5 shadow-lg backdrop-blur-md sm:p-8 lg:p-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B94414]">
             Independent Digital Studio · Hitech City, Hyderabad
           </p>
 
           <h1 className="text-hero-display font-extrabold text-[#111111]">
-            <span className="block">We build digital experiences.</span>
-            <span className="block text-[#B94414] mt-1">That move you.</span>
+            <span className="block">Build Your Career.</span>
+            <span className="block text-[#B94414] mt-1">Grow Your Business.</span>
           </h1>
 
           <p className="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-xl">
-            Smart Scale Tech (SST) partners with businesses and professionals across India to design conversion-focused websites, web apps, AI workflows, ATS-ready resumes, and recruiter-searchable LinkedIn profiles.
+            Founder-led digital engineering, professional career branding and practical AI automation
+            for businesses, professionals and students across India.
           </p>
 
-          {/* Primary & Secondary Editorial Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link to="/request-service" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#111] px-5 font-semibold text-white hover:bg-[#B94414]">
-              Start a project <ArrowRight size={16} aria-hidden="true" />
+          {/* Primary CTAs */}
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
+            <Link
+              to="/job-readiness-audit"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#D9541E] hover:bg-[#B94414] px-5 py-3 text-sm font-semibold text-white transition-colors"
+            >
+              <ShieldCheck size={16} aria-hidden="true" />
+              <span>Get a Free Career Audit</span>
+            </Link>
+            <Link
+              to="/request-service?service=web-development"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#111111] hover:bg-[#2A2927] px-5 py-3 text-sm font-semibold text-white transition-colors"
+            >
+              <span>Discuss Your Business Project</span>
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
 
-          <nav aria-label="Explore SmartScaleTech" className="flex flex-wrap gap-2">
+          {/* Secondary Track Navigation */}
+          <nav aria-label="Explore SmartScaleTech" className="flex flex-wrap gap-2 pt-1">
             {[
-              ['Business Services', '/services?track=business'],
-              ['Career Services', '/services?track=career'],
-              ['Courses', '/courses'],
+              ['Explore Services', '/services'],
+              ['View Our Work', '/work'],
+              ['Explore Courses', '/courses'],
             ].map(([label, to]) => (
-              <Link key={to} to={to} className="inline-flex min-h-11 items-center rounded-xl border border-[#D8D3C9] bg-white px-3 text-sm font-semibold text-[#111] hover:border-[#B94414] hover:text-[#B94414]">
+              <Link
+                key={to}
+                to={to}
+                className="inline-flex min-h-10 items-center rounded-xl border border-[#D8D3C9] bg-white px-3.5 text-xs sm:text-sm font-semibold text-[#111111] hover:border-[#B94414] hover:text-[#B94414] transition-colors"
+              >
                 {label}
               </Link>
             ))}
           </nav>
 
-          {/* Subtle Functional Tool & Sample Links */}
-          <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-[#57534E]">
+          {/* Quick Free Tools & Samples Links */}
+          <div className="pt-3 border-t border-[#D8D3C9]/80 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#57534E]">
             <Link
               to="/free-ats-resume-checker"
               className="text-[#111111] hover:text-[#B94414] underline underline-offset-4 transition-colors"
             >
-              Run Free ATS Resume Check →
+              Free ATS Resume &amp; JD Checker →
+            </Link>
+            <Link
+              to="/custom-package-builder"
+              className="text-[#57534E] hover:text-[#111111] transition-colors"
+            >
+              Custom Package Builder
             </Link>
             {onOpenSamples && (
               <button
@@ -98,8 +125,8 @@ export const Hero = ({ onOpenSamples }: HeroProps = {}) => {
                 onClick={onOpenSamples}
                 className="inline-flex items-center gap-1.5 text-[#57534E] hover:text-[#111111] cursor-pointer transition-colors"
               >
-                <Eye size={14} />
-                <span>Inspect Real Work Samples</span>
+                <Eye size={14} aria-hidden="true" />
+                <span>Inspect Work Samples</span>
               </button>
             )}
           </div>
