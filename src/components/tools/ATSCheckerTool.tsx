@@ -1,8 +1,8 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
-  AlertTriangle,
+  AlertCircle,
   ArrowRight,
   MessageCircle,
   Linkedin,
@@ -16,6 +16,10 @@ import {
   Upload,
   RotateCcw,
   Loader2,
+  Search,
+  ChevronDown,
+  KeyRound,
+  Lock,
 } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 const pdfjsWorkerUrl = new URL(
@@ -25,10 +29,12 @@ const pdfjsWorkerUrl = new URL(
 import { Button } from '../ui/Button';
 import { StatusBanner } from '../ui/StatusBanner';
 import {
-  scanResumeText,
-  scanResumeVsJD,
-  ROLE_KEYWORD_DATABASE,
-  ATSAnalysisResult,
+  ROLE_BENCHMARK_CATALOG,
+  ROLE_CATEGORIES,
+  getRoleBenchmark,
+  RoleEra,
+  GatedATSAnalysisResult,
+  MissingSignalImpact,
 } from '../../lib/atsScanner';
 import { submitLead } from '../../lib/leads';
 import { trackEvent } from '../../lib/analytics';
@@ -81,13 +87,117 @@ export const ATSCheckerTool = () => {
   const [isPdfLoading, setIsPdfLoading] = useState(false);
 
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [result, setResult] = useState<ATSAnalysisResult | null>(null);
+  const [scanError, setScanError] = useState<string | null>(null);
+  const [result, setResult] = useState<GatedATSAnalysisResult | null>(null);
   const [userName, setUserName] = useState('');
   const [userPhone, setUserPhone] = useState('');
   const [copiedShare, setCopiedShare] = useState(false);
   const [showSharePreview, setShowSharePreview] = useState(false);
 
+  const [isRoleMenuOpen, setIsRoleMenuOpen] = useState(false);
+  const [roleSearch, setRoleSearch] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [highlightedIndex, setHighlightedIndex] = useState(0);
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const roleDropdownRef = useRef<HTMLDivElement | null>(null);
+  const roleSearchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const selectedBenchmark = useMemo(() => getRoleBenchmark(role), [role]);
+
+  const filteredBenchmarks = useMemo(() => {
+    const query = roleSearch.trim().toLowerCase();
+    return ROLE_BENCHMARK_CATALOG.filter((item) => {
+      if (selectedCategory !== 'All' && item.category !== selectedCategory) return false;
+      if (!query) return true;
+      return (
+        item.role.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query) ||
+        item.era.toLowerCase().includes(query) ||
+        item.summary.toLowerCase().includes(query) ||
+        item.keywords.some((kw) => kw.toLowerCase().includes(query))
+      );
+    });
+  }, [roleSearch, selectedCategory]);
+
+  const groupedBenchmarks = useMemo(() => {
+    const groups: Array<{ category: string; items: typeof filteredBenchmarks }> = [];
+    for (const category of ROLE_CATEGORIES) {
+      const items = filteredBenchmarks.filter((item) => item.category === category);
+      if (items.length > 0) {
+        groups.push({ category, items });
+      }
+    }
+    return groups;
+  }, [filteredBenchmarks]);
+
+  useEffect(() => {
+    setHighlightedIndex(0);
+  }, [roleSearch, selectedCategory, isRoleMenuOpen]);
+
+  useEffect(() => {
+    if (!isRoleMenuOpen) return;
+    const focusTimer = setTimeout(() => roleSearchInputRef.current?.focus(), 0);
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        roleDropdownRef.current &&
+        !roleDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsRoleMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => {
+      clearTimeout(focusTimer);
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, [isRoleMenuOpen]);
+
+  const selectRole = (nextRole: string) => {
+    setRole(nextRole);
+    setIsRoleMenuOpen(false);
+    setRoleSearch('');
+    setSelectedCategory('All');
+  };
+
+  const handleRoleKeyDown = (e: React.KeyboardEvent) => {
+    if (!isRoleMenuOpen) {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setIsRoleMenuOpen(true);
+      }
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      setIsRoleMenuOpen(false);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setHighlightedIndex((prev) =>
+        filteredBenchmarks.length > 0 ? (prev + 1) % filteredBenchmarks.length : 0
+      );
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setHighlightedIndex((prev) =>
+        filteredBenchmarks.length > 0
+          ? (prev - 1 + filteredBenchmarks.length) % filteredBenchmarks.length
+          : 0
+      );
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = filteredBenchmarks[highlightedIndex];
+      if (target) {
+        selectRole(target.role);
+      }
+    }
+  };
+
+  const eraBadgeClass = (era: RoleEra) => {
+    if (era === 'Modern') return 'bg-[#D9541E]/10 text-[#B94414] border-[#D9541E]/25';
+    if (era === 'Classic') return 'bg-[#111111]/8 text-[#111111] border-[#111111]/15';
+    return 'bg-[#16845B]/10 text-[#16845B] border-[#16845B]/25';
+  };
 
   const processFile = async (file: File) => {
     setFileError(null);
@@ -179,16 +289,33 @@ export const ATSCheckerTool = () => {
     if (scanMode === 'jd' && !jobDescription.trim()) return;
 
     setIsAnalyzing(true);
+    setScanError(null);
     trackEvent('cta_click', { cta: 'run_ats_scan', mode: scanMode, role });
 
-    setTimeout(async () => {
-      const scanResult =
-        scanMode === 'jd'
-          ? scanResumeVsJD(resumeText, jobDescription, role)
-          : scanResumeText(resumeText, role);
+    try {
+      const response = await fetch('/api/ats/scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: scanMode,
+          role,
+          resumeText,
+          jobDescription: scanMode === 'jd' ? jobDescription : undefined,
+        }),
+      });
 
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || !payload) {
+        setScanError(
+          payload && typeof payload.error === 'string'
+            ? payload.error
+            : 'Unable to run ATS diagnostic right now. Please try again.'
+        );
+        return;
+      }
+
+      const scanResult = payload as GatedATSAnalysisResult;
       setResult(scanResult);
-      setIsAnalyzing(false);
 
       if (userName.trim() || userPhone.trim()) {
         try {
@@ -200,13 +327,17 @@ export const ATSCheckerTool = () => {
                 ? `JD Match Scan (Score: ${scanResult.score}/100)`
                 : `ATS Scan: ${role} (Score: ${scanResult.score}/100)`,
             sourcePage: window.location.pathname,
-            note: `Grade: ${scanResult.grade} | Matched ${scanResult.matchedKeywords.length} keywords | Missing ${scanResult.missingKeywords.length}`,
+            note: `Grade: ${scanResult.grade} | Matched ${scanResult.matchedKeywords.length} keywords | Total issues: ${scanResult.totalMissingCount} (${scanResult.lockedMissingCount} locked)`,
           });
         } catch (error) {
           console.error('Could not email the ATS scan lead:', error);
         }
       }
-    }, 350);
+    } catch {
+      setScanError('Unable to reach the diagnostic server. Please check your connection and try again.');
+    } finally {
+      setIsAnalyzing(false);
+    }
   };
 
   const handleLoadSample = () => {
@@ -214,6 +345,9 @@ export const ATSCheckerTool = () => {
     setUploadedFileName(null);
     setResumeText(SAMPLE_RESUME);
     setRole('Full-Stack Developer (MERN / MEAN)');
+    setRoleSearch('');
+    setSelectedCategory('All');
+    setIsRoleMenuOpen(false);
     if (scanMode === 'jd') {
       setJobDescription(SAMPLE_JD);
     }
@@ -257,12 +391,22 @@ export const ATSCheckerTool = () => {
     }
   };
 
+  const impactBadgeClass = (impact: MissingSignalImpact) => {
+    if (impact === 'Critical') return 'bg-[#DC2626] text-white border-[#B91C1C]';
+    if (impact === 'High') return 'bg-[#FEE2E2] text-[#991B1B] border-[#DC2626]/50';
+    return 'bg-[#FEF2F2] text-[#B91C1C] border-[#DC2626]/35';
+  };
+
+  const visibleIssueSummary = result?.visibleMissingSignals.length
+    ? result.visibleMissingSignals.map((item) => item.label).join(', ')
+    : 'None';
+
   const bookRewriteUrl = `https://wa.me/919000859695?text=${encodeURIComponent(
     `Hello SmartScaleTech,\n\nI ran my resume through your ${
       scanMode === 'jd' ? 'Resume vs Job Description Matcher' : `ATS Scanner for ${role}`
-    } and scored *${result?.score}/100*.\n\nMissing keywords:\n${
-      result?.missingKeywords.slice(0, 8).join(', ') || 'None'
-    }\n\nI would like to book a resume review.`
+    } and scored *${result?.score}/100* (${result?.totalMissingCount || 0} total issues found).\n\nTop visible gaps:\n${visibleIssueSummary}\n\nPlease unlock and review my remaining ${
+      result?.lockedMissingCount || 0
+    } hidden missing signals and help me fix my resume.`
   )}`;
 
   return (
@@ -270,7 +414,7 @@ export const ATSCheckerTool = () => {
       {/* Header */}
       <div className="max-w-3xl mb-10">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B94414] mb-2">
-          100% Free · Browser-Side Diagnostic
+          Free ATS Scan · Top 3 Fixes Unlocked
         </p>
         <h1 className="text-hero-display font-extrabold text-[#111111]">
           ATS Resume &amp; JD Keyword Diagnostic
@@ -307,25 +451,254 @@ export const ATSCheckerTool = () => {
 
           <form onSubmit={handleScan} className="space-y-5">
             {scanMode === 'role' ? (
-              <div>
-                <label
-                  htmlFor="ats-role"
-                  className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1.5"
-                >
-                  Target Role Benchmark
-                </label>
-                <select
-                  id="ats-role"
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#F3EEE3]/45 border border-[#D8D3C9] text-sm font-medium text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#D9541E]"
-                >
-                  {Object.keys(ROLE_KEYWORD_DATABASE).map((r) => (
-                    <option key={r} value={r}>
-                      {r}
-                    </option>
-                  ))}
-                </select>
+              <div className="space-y-3" ref={roleDropdownRef}>
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor="ats-role-trigger"
+                    className="block text-xs font-bold text-[#111111] uppercase tracking-wider"
+                  >
+                    Target Role Benchmark
+                  </label>
+                  <span className="text-[11px] font-semibold text-[#57534E] tabular-nums">
+                    {ROLE_BENCHMARK_CATALOG.length} roles · Classic &amp; Modern
+                  </span>
+                </div>
+
+                {/* Searchable Grouped Dropdown */}
+                <div className="relative" onKeyDown={handleRoleKeyDown}>
+                  <button
+                    id="ats-role-trigger"
+                    type="button"
+                    role="combobox"
+                    aria-expanded={isRoleMenuOpen}
+                    aria-haspopup="listbox"
+                    aria-controls="ats-role-listbox"
+                    onClick={() => setIsRoleMenuOpen((open) => !open)}
+                    className="w-full min-h-11 px-3.5 py-2.5 rounded-xl bg-[#F3EEE3]/45 border border-[#D8D3C9] text-left flex items-center justify-between gap-2 hover:border-[#111111]/40 focus:outline-none focus:ring-2 focus:ring-[#D9541E] cursor-pointer transition-colors"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm font-semibold text-[#111111] truncate">
+                          {role}
+                        </span>
+                        {selectedBenchmark && (
+                          <span
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${eraBadgeClass(
+                              selectedBenchmark.era
+                            )}`}
+                          >
+                            {selectedBenchmark.era}
+                          </span>
+                        )}
+                      </div>
+                      {selectedBenchmark && (
+                        <span className="block text-[11px] text-[#57534E] truncate mt-0.5">
+                          {selectedBenchmark.category}
+                        </span>
+                      )}
+                    </div>
+                    <ChevronDown
+                      size={16}
+                      className={`shrink-0 text-[#57534E] transition-transform ${
+                        isRoleMenuOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {isRoleMenuOpen && (
+                    <div className="absolute left-0 right-0 z-30 mt-2 bg-white border border-[#D8D3C9] rounded-2xl shadow-xl overflow-hidden">
+                      {/* Search Field */}
+                      <div className="p-3 border-b border-[#EAE3D5] bg-[#FAF8F4] space-y-2.5">
+                        <div className="relative">
+                          <Search
+                            size={15}
+                            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#57534E] pointer-events-none"
+                          />
+                          <input
+                            ref={roleSearchInputRef}
+                            id="ats-role-search"
+                            type="text"
+                            value={roleSearch}
+                            onChange={(e) => setRoleSearch(e.target.value)}
+                            placeholder="Search role, skill (e.g. SAP, Tally, LLM), or category..."
+                            aria-label="Search target job roles"
+                            className="w-full h-10 pl-9 pr-9 rounded-xl bg-white border border-[#D8D3C9] text-xs sm:text-sm text-[#111111] placeholder:text-[#6B6862] focus:outline-none focus:ring-2 focus:ring-[#D9541E]"
+                          />
+                          {roleSearch && (
+                            <button
+                              type="button"
+                              onClick={() => setRoleSearch('')}
+                              aria-label="Clear role search"
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#57534E] hover:text-[#111111] cursor-pointer"
+                            >
+                              <X size={14} />
+                            </button>
+                          )}
+                        </div>
+
+                        {/* Category Quick Filter */}
+                        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedCategory('All')}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
+                              selectedCategory === 'All'
+                                ? 'bg-[#111111] text-white border-[#111111]'
+                                : 'bg-white text-[#57534E] border-[#D8D3C9] hover:text-[#111111]'
+                            }`}
+                          >
+                            All ({ROLE_BENCHMARK_CATALOG.length})
+                          </button>
+                          {ROLE_CATEGORIES.map((category) => {
+                            const shortLabel: Record<string, string> = {
+                              'Software Engineering & Web': 'Software & Web',
+                              'Mobile & Game Development': 'Mobile & Games',
+                              'AI, ML & Data': 'AI, ML & Data',
+                              'Cloud, DevOps, IT & Cybersecurity': 'Cloud & Security',
+                              'QA, Testing & Automation': 'QA & Testing',
+                              'Design, Product & Creative': 'Design & Product',
+                              'Marketing, Growth & Sales': 'Marketing & Sales',
+                              'Finance, Accounting, HR & Operations': 'Finance, HR & Ops',
+                              'Core Engineering, Science, Healthcare & Education': 'Core & Healthcare',
+                            };
+                            return (
+                              <button
+                                key={category}
+                                type="button"
+                                onClick={() => setSelectedCategory(category)}
+                                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
+                                  selectedCategory === category
+                                    ? 'bg-[#111111] text-white border-[#111111]'
+                                    : 'bg-white text-[#57534E] border-[#D8D3C9] hover:text-[#111111]'
+                                }`}
+                              >
+                                {shortLabel[category] || category}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Grouped Role Options */}
+                      <div
+                        id="ats-role-listbox"
+                        role="listbox"
+                        aria-label="Target role benchmarks"
+                        className="max-h-72 overflow-y-auto divide-y divide-[#EAE3D5]"
+                      >
+                        {groupedBenchmarks.length > 0 ? (
+                          (() => {
+                            let flatIdx = -1;
+                            return groupedBenchmarks.map((group) => (
+                              <div key={group.category} className="py-1.5">
+                                <div className="px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#57534E] bg-white sticky top-0">
+                                  {group.category} ({group.items.length})
+                                </div>
+                                {group.items.map((item) => {
+                                  flatIdx += 1;
+                                  const currentIdx = flatIdx;
+                                  const isSelected = item.role === role;
+                                  const isHighlighted = currentIdx === highlightedIndex;
+                                  return (
+                                    <button
+                                      key={item.role}
+                                      type="button"
+                                      role="option"
+                                      aria-selected={isSelected}
+                                      onMouseEnter={() => setHighlightedIndex(currentIdx)}
+                                      onClick={() => selectRole(item.role)}
+                                      className={`w-full px-3.5 py-2 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                        isSelected
+                                          ? 'bg-[#D9541E]/8 text-[#111111]'
+                                          : isHighlighted
+                                          ? 'bg-[#F3EEE3]/70 text-[#111111]'
+                                          : 'text-[#111111] hover:bg-[#F3EEE3]/50'
+                                      }`}
+                                    >
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex items-center gap-1.5">
+                                          <span className="text-xs sm:text-sm font-semibold truncate">
+                                            {item.role}
+                                          </span>
+                                        </div>
+                                        <p className="text-[11px] text-[#57534E] truncate">
+                                          {item.keywords.slice(0, 5).join(', ')}
+                                        </p>
+                                      </div>
+                                      <div className="flex items-center gap-1.5 shrink-0">
+                                        <span
+                                          className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${eraBadgeClass(
+                                            item.era
+                                          )}`}
+                                        >
+                                          {item.era}
+                                        </span>
+                                        {isSelected && (
+                                          <Check size={14} className="text-[#D9541E]" />
+                                        )}
+                                      </div>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            ));
+                          })()
+                        ) : (
+                          <div className="p-6 text-center space-y-1.5">
+                            <p className="text-sm font-semibold text-[#111111]">
+                              No matching roles found
+                            </p>
+                            <p className="text-xs text-[#57534E]">
+                              Try another keyword or switch to{' '}
+                              <button
+                                type="button"
+                                onClick={() => setScanMode('jd')}
+                                className="font-bold text-[#B94414] underline cursor-pointer"
+                              >
+                                Resume vs. Job Description
+                              </button>{' '}
+                              mode to paste any exact JD.
+                            </p>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="px-3.5 py-2 border-t border-[#EAE3D5] bg-[#FAF8F4] flex items-center justify-between text-[11px] text-[#57534E]">
+                        <span className="tabular-nums">
+                          Showing {filteredBenchmarks.length} of {ROLE_BENCHMARK_CATALOG.length} roles
+                        </span>
+                        <span>↑↓ navigate · Enter select</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Selected Role Benchmark Details Preview */}
+                {selectedBenchmark && (
+                  <div className="rounded-xl border border-[#D8D3C9] bg-[#F3EEE3]/40 p-3.5 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#57534E]">
+                        Benchmark Keywords ({selectedBenchmark.keywords.length})
+                      </span>
+                      <span className="text-[11px] font-medium text-[#57534E]">
+                        {selectedBenchmark.category}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#57534E] leading-relaxed">
+                      {selectedBenchmark.summary}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {selectedBenchmark.keywords.map((kw) => (
+                        <span
+                          key={kw}
+                          className="px-2 py-0.5 rounded bg-white border border-[#D8D3C9] text-[#111111] text-[11px] font-medium"
+                        >
+                          {kw}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div>
@@ -490,6 +863,10 @@ export const ATSCheckerTool = () => {
               </div>
             </div>
 
+            {scanError && (
+              <StatusBanner tone="error">{scanError}</StatusBanner>
+            )}
+
             <Button
               type="submit"
               variant="primary"
@@ -575,21 +952,19 @@ export const ATSCheckerTool = () => {
                   />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {['Summary', 'Skills', 'Experience', 'Projects', 'Education'].map((sec) => {
-                    const found = result.sectionsFound.includes(sec);
-                    return (
-                      <span
-                        key={sec}
-                        className={`px-2 py-1 rounded-md text-[11px] font-semibold inline-flex items-center gap-1 border ${
-                          found
-                            ? 'bg-[#16845B]/10 border-[#16845B]/30 text-[#111111]'
-                            : 'bg-[#C43D3D]/10 border-[#C43D3D]/30 text-[#111111]'
-                        }`}
-                      >
-                        {found ? <Check size={11} /> : <X size={11} />} {sec}
-                      </span>
-                    );
-                  })}
+                  {result.sectionsFound.map((sec) => (
+                    <span
+                      key={sec}
+                      className="px-2 py-1 rounded-md text-[11px] font-semibold inline-flex items-center gap-1 border bg-[#16845B]/10 border-[#16845B]/30 text-[#111111]"
+                    >
+                      <Check size={11} /> {sec}
+                    </span>
+                  ))}
+                  {result.sectionsFound.length < 5 && (
+                    <span className="px-2 py-1 rounded-md text-[11px] font-semibold inline-flex items-center gap-1 border bg-[#C43D3D]/10 border-[#C43D3D]/30 text-[#9E2A2A]">
+                      <Lock size={10} /> {5 - result.sectionsFound.length} missing (see below)
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -616,36 +991,131 @@ export const ATSCheckerTool = () => {
                 </div>
               </div>
 
-              {/* Missing */}
-              {result.missingKeywords.length > 0 && (
-                <div className="space-y-2">
-                  <span className="text-xs font-bold text-[#111111] block">
-                    Missing Signals ({result.missingKeywords.length})
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {result.missingKeywords.slice(0, 12).map((kw) => (
-                      <span
-                        key={kw}
-                        className="px-2 py-0.5 rounded bg-[#C43D3D]/10 border border-[#C43D3D]/30 text-[#111111] text-[11px] font-medium"
+              {/* Missing Signals — Top 3 Detailed (Red Alert) + Server-Protected Blur for 4..N */}
+              {result.totalMissingCount > 0 && (
+                <div className="space-y-3 pt-3 border-t border-[#EAE3D5]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DC2626]/40 bg-[#FEF2F2] px-3 py-2.5">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#991B1B]">
+                      <AlertCircle size={15} className="shrink-0 text-[#DC2626]" aria-hidden="true" />
+                      Missing Signals — Why Your Score Is Low ({result.totalMissingCount})
+                    </span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded border border-[#DC2626]/40 bg-[#FEE2E2] text-[#991B1B] tabular-nums">
+                      {result.visibleMissingSignals.length} Free
+                      {result.lockedMissingCount > 0 ? ` · ${result.lockedMissingCount} Locked` : ''}
+                    </span>
+                  </div>
+
+                  {/* First 2-3 Detailed Signals — Clear Red Alert Cards */}
+                  <div className="space-y-2.5">
+                    {result.visibleMissingSignals.map((sig, idx) => (
+                      <div
+                        key={sig.id}
+                        className="rounded-xl border border-[#DC2626]/45 border-l-4 border-l-[#DC2626] bg-[#FEF2F2] p-3.5 space-y-1.5 text-xs"
                       >
-                        {kw}
-                      </span>
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span className="inline-flex items-center gap-1.5 font-extrabold text-[#7F1D1D]">
+                            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#DC2626] text-[10px] font-extrabold text-white tabular-nums">
+                              {idx + 1}
+                            </span>
+                            {sig.label}
+                          </span>
+                          <span
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${impactBadgeClass(
+                              sig.impact
+                            )}`}
+                          >
+                            {sig.impact}
+                          </span>
+                        </div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#B91C1C]">
+                          {sig.category}
+                        </p>
+                        <p className="text-[11px] text-[#7F1D1D] leading-relaxed">
+                          <span className="font-extrabold">Why it hurts:</span> {sig.whyLowScore}
+                        </p>
+                        <p className="text-[11px] text-[#111111] leading-relaxed">
+                          <span className="font-bold text-[#991B1B]">Fix:</span> {sig.howToFix}
+                        </p>
+                      </div>
                     ))}
                   </div>
+
+                  {/* Remaining Signals (4..N): Blurred Skeletons — Zero Real Data in DOM or API */}
+                  {result.lockedMissingCount > 0 && (
+                    <div className="relative rounded-2xl border border-[#D8D3C9] bg-[#FAF8F4] overflow-hidden min-h-[295px]">
+                      <div
+                        aria-hidden="true"
+                        className="p-3 space-y-2.5 blur-[5px] select-none pointer-events-none opacity-65"
+                      >
+                        {result.lockedPlaceholders.slice(0, 6).map((item) => (
+                          <div
+                            key={item.id}
+                            className="rounded-xl border border-[#D8D3C9] bg-white p-3 space-y-2"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2 min-w-0 flex-1">
+                                <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#111111]/70 text-[10px] font-bold text-white tabular-nums">
+                                  {item.rank}
+                                </span>
+                                <span className="h-3.5 w-36 rounded bg-[#111111]/25 block" />
+                              </div>
+                              <span className="h-4 w-12 rounded bg-[#D9541E]/25 block shrink-0" />
+                            </div>
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E] block">
+                              {item.category}
+                            </span>
+                            <span className="h-2.5 w-full rounded bg-[#111111]/12 block" />
+                            <span className="h-2.5 w-4/5 rounded bg-[#111111]/12 block" />
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Protection Key Overlay */}
+                      <div className="absolute inset-0 flex items-center justify-center p-4 bg-[#F3EEE3]/72 backdrop-blur-[2px]">
+                        <div className="w-full max-w-sm rounded-2xl border border-[#111111]/15 bg-white/95 p-5 shadow-lg text-center space-y-3">
+                          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#111111] text-[#E87A4E] shadow-sm">
+                            <KeyRound size={20} aria-hidden="true" />
+                          </div>
+                          <div className="space-y-1">
+                            <p className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#B94414]">
+                              <Lock size={11} aria-hidden="true" /> Protected Breakdown
+                            </p>
+                            <h3 className="text-sm font-extrabold text-[#111111]">
+                              {result.lockedMissingCount} More Missing Signal
+                              {result.lockedMissingCount === 1 ? '' : 's'} Hidden
+                            </h3>
+                            <p className="text-[11px] text-[#57534E] leading-relaxed">
+                              Items #{result.visibleMissingSignals.length + 1}–#
+                              {result.totalMissingCount} are locked server-side to protect your full
+                              audit. Request a personalized resume review to unlock and fix every gap.
+                            </p>
+                          </div>
+                          <div className="space-y-2 pt-1">
+                            <a
+                              href={bookRewriteUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block"
+                            >
+                              <Button variant="primary" size="sm" className="w-full">
+                                <MessageCircle size={14} /> Request Personalized Resume Review
+                              </Button>
+                            </a>
+                            <Link to="/request-service?service=resume-writing" className="block">
+                              <Button variant="outline" size="sm" className="w-full">
+                                Request Proposal <ArrowRight size={13} />
+                              </Button>
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
-              {/* Risks & Strengths */}
+              {/* Strengths */}
               <div className="space-y-2 pt-3 border-t border-[#EAE3D5] text-xs">
-                {result.risks.map((risk, i) => (
-                  <div
-                    key={i}
-                    className="flex items-start gap-2 text-[#111111] bg-[#C43D3D]/8 p-2.5 rounded-xl border border-[#C43D3D]/25"
-                  >
-                    <AlertTriangle size={14} className="shrink-0 mt-0.5 text-[#C43D3D]" />
-                    <span>{risk}</span>
-                  </div>
-                ))}
                 {result.strengths.map((s, i) => (
                   <div
                     key={i}

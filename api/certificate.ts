@@ -21,18 +21,32 @@ interface CertificateRow {
   verification_url: string;
 }
 
-let pool: Pool | undefined;
+interface QueryableDb {
+  query<T>(text: string, values?: unknown[]): Promise<{ rows: T[] }>;
+}
 
-function getPool(): Pool {
-  if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is not configured');
-  pool ??= new Pool({
-    connectionString: process.env.DATABASE_URL,
-    // Hosted PostgreSQL providers commonly require TLS. Local development can
-    // use an unencrypted connection by setting DATABASE_SSL=false.
-    ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
-    max: 5,
-    connectionTimeoutMillis: 5000,
-  });
+let pool: QueryableDb | undefined;
+
+function getPool(): QueryableDb {
+  if (pool) return pool;
+  if (!process.env.DATABASE_URL) {
+    console.warn('[AI Studio] DATABASE_URL not configured — pg mock active');
+    pool = { query: async () => ({ rows: [] }) };
+    return pool;
+  }
+  try {
+    pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      // Hosted PostgreSQL providers commonly require TLS. Local development can
+      // use an unencrypted connection by setting DATABASE_SSL=false.
+      ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
+      max: 5,
+      connectionTimeoutMillis: 5000,
+    });
+  } catch {
+    console.warn('[AI Studio] DB not connected — mock active');
+    pool = { query: async () => ({ rows: [] }) };
+  }
   return pool;
 }
 

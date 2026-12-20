@@ -9,6 +9,11 @@ import {
   MailerError,
   sendLeadEmail as sendBrandedLeadEmail,
 } from './api/_lib/mailer.js';
+import {
+  buildGatedATSResponse,
+  scanResumeText,
+  scanResumeVsJD,
+} from './src/lib/atsScanner.js';
 
 dotenv.config();
 
@@ -27,7 +32,46 @@ async function startServer() {
     next();
   });
 
-  app.use(express.json({ limit: '64kb' }));
+  app.use(express.json({ limit: '128kb' }));
+
+  app.post('/api/ats/scan', (req, res) => {
+    try {
+      const body = req.body;
+      if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        return res.status(400).json({ error: 'Invalid request payload' });
+      }
+
+      const mode = body.mode === 'jd' ? 'jd' : 'role';
+      const resumeText = typeof body.resumeText === 'string' ? body.resumeText.trim().slice(0, 30000) : '';
+      const role = typeof body.role === 'string' ? body.role.trim().slice(0, 160) : 'Full-Stack Developer (MERN / MEAN)';
+      const jobDescription =
+        typeof body.jobDescription === 'string' ? body.jobDescription.trim().slice(0, 30000) : '';
+
+      if (!resumeText) {
+        return res.status(400).json({ error: 'Resume text is required' });
+      }
+      if (mode === 'jd' && !jobDescription) {
+        return res.status(400).json({ error: 'Job description is required for JD comparison' });
+      }
+
+      const rawResult =
+        mode === 'jd'
+          ? scanResumeVsJD(resumeText, jobDescription, role)
+          : scanResumeText(resumeText, role);
+
+      const gated = buildGatedATSResponse(
+        rawResult,
+        mode === 'jd' ? 'Job Description' : role,
+        resumeText
+      );
+
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(200).json(gated);
+    } catch (err) {
+      console.error('[ATS Scan Error]', err instanceof Error ? err.message : 'Unknown error');
+      return res.status(500).json({ error: 'Unable to run ATS diagnostic right now.' });
+    }
+  });
 
   app.get('/api/certificate', async (req, res) => {
     const certificateId = typeof req.query.certificate_id === 'string' ? req.query.certificate_id : '';

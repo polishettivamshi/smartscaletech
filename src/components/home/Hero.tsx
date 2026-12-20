@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Eye, ShieldCheck } from 'lucide-react';
 
@@ -10,18 +10,42 @@ const HERO_POSTER_SRC = '/assets/hero-poster.webp';
 const HERO_VIDEO_SRC = '/videos/hero-bg.mp4';
 
 export const Hero = ({ onOpenSamples }: HeroProps = {}) => {
-  const [showVideo, setShowVideo] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [allowVideo, setAllowVideo] = useState(true);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
-    const videoAllowed = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
-    const updateVideo = () => setShowVideo(videoAllowed.matches);
-    const timer = window.setTimeout(updateVideo, 800);
-    videoAllowed.addEventListener('change', updateVideo);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPreference = () => {
+      if (reducedMotion.matches) {
+        setAllowVideo(false);
+      } else {
+        setAllowVideo(true);
+      }
+    };
+    syncPreference();
+    reducedMotion.addEventListener('change', syncPreference);
     return () => {
-      window.clearTimeout(timer);
-      videoAllowed.removeEventListener('change', updateVideo);
+      reducedMotion.removeEventListener('change', syncPreference);
     };
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!allowVideo || !video) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+    if (video.readyState >= 2) {
+      setVideoReady(true);
+    }
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Browser prevented autoplay; poster remains visible underneath
+      });
+    }
+  }, [allowVideo]);
 
   return (
     <section className="relative isolate flex min-h-[calc(100svh-7rem)] items-center overflow-hidden bg-[#F3EEE3] py-12 sm:py-16 lg:py-22">
@@ -32,29 +56,35 @@ export const Hero = ({ onOpenSamples }: HeroProps = {}) => {
         loading="eager"
         decoding="sync"
         fetchPriority="high"
-        className="absolute inset-0 -z-30 h-full w-full object-cover object-center"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
       />
-      {showVideo && (
+      {allowVideo && (
         <video
-          src={HERO_VIDEO_SRC}
+          ref={videoRef}
           poster={HERO_POSTER_SRC}
           aria-hidden="true"
           autoPlay
           muted
           loop
           playsInline
-          preload="none"
+          preload="auto"
           disablePictureInPicture
-          onError={() => setShowVideo(false)}
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-        />
+          onLoadedData={() => setVideoReady(true)}
+          onPlaying={() => setVideoReady(true)}
+          onError={() => setAllowVideo(false)}
+          className={`pointer-events-none absolute inset-0 z-10 h-full w-full object-cover object-center transition-opacity duration-700 ${
+            videoReady ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <source src={HERO_VIDEO_SRC} type="video/mp4" onError={() => setAllowVideo(false)} />
+        </video>
       )}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#F3EEE3]/85 via-[#F3EEE3]/45 to-[#F3EEE3]/15"
+        className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-[#F3EEE3]/85 via-[#F3EEE3]/45 to-[#F3EEE3]/15"
       />
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-30 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-5 rounded-3xl border border-[#D8D3C9]/90 bg-[#F3EEE3]/85 p-5 shadow-lg backdrop-blur-md sm:p-8 lg:p-10">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B94414]">
             Independent Digital Studio · Hitech City, Hyderabad

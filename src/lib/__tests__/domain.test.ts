@@ -9,6 +9,10 @@ import {
   scanResumeText,
   scanResumeVsJD,
   extractJDKeywords,
+  ROLE_BENCHMARK_CATALOG,
+  ROLE_CATEGORIES,
+  ROLE_KEYWORD_DATABASE,
+  buildGatedATSResponse,
 } from '../atsScanner';
 import {
   ALL_STRUCTURED_SERVICES,
@@ -162,6 +166,54 @@ describe('ATS scanner heuristics', () => {
     assert.ok(jdMatch.matchedKeywords.includes('React'));
     assert.ok(jdMatch.matchedKeywords.includes('TypeScript'));
     assert.ok(jdMatch.missingKeywords.includes('Docker'));
+  });
+
+  it('provides 79 unique benchmark roles across all 9 categories covering classic and modern roles', () => {
+    assert.equal(ROLE_BENCHMARK_CATALOG.length, 79);
+    assert.equal(ROLE_CATEGORIES.length, 9);
+    const uniqueNames = new Set(ROLE_BENCHMARK_CATALOG.map((r) => r.role));
+    assert.equal(uniqueNames.size, 79);
+    assert.equal(Object.keys(ROLE_KEYWORD_DATABASE).length, 79);
+
+    for (const item of ROLE_BENCHMARK_CATALOG) {
+      assert.ok(ROLE_CATEGORIES.includes(item.category), `Unknown category: ${item.category}`);
+      assert.ok(item.keywords.length >= 12, `Expected >= 12 keywords for ${item.role}`);
+      assert.ok(item.summary.length > 20, `Expected descriptive summary for ${item.role}`);
+    }
+
+    const aiResult = scanResumeText(
+      'Summary: AI Engineer. Skills: LLM, RAG, Generative AI, Python, LangChain, OpenAI, Gemini, FastAPI, Vector Database, Embeddings. Experience: Built RAG pipelines.',
+      'AI / Generative AI / LLM Engineer'
+    );
+    assert.ok(aiResult.matchedKeywords.includes('LLM'));
+    assert.ok(aiResult.matchedKeywords.includes('RAG'));
+
+    const financeResult = scanResumeText(
+      'Summary: Accountant. Skills: Tally, GST, TDS, Income Tax, Reconciliation, Audit, Excel, Balance Sheet. Experience: Prepared statutory audits.',
+      'Accountant / Chartered Accountant (Tally / GST / Audit)'
+    );
+    assert.ok(financeResult.matchedKeywords.includes('Tally'));
+    assert.ok(financeResult.matchedKeywords.includes('GST'));
+  });
+
+  it('redacts missing signals 4+ from the server-gated response so nothing leaks in inspect/network', () => {
+    const raw = scanResumeText(
+      'Student looking for a software job. Knows React.',
+      'Full-Stack Developer (MERN / MEAN)'
+    );
+    const gated = buildGatedATSResponse(raw, 'Full-Stack Developer (MERN / MEAN)');
+    assert.equal(gated.visibleMissingSignals.length, 3);
+    assert.ok(gated.lockedMissingCount >= 10);
+    assert.equal(gated.lockedPlaceholders.length, gated.lockedMissingCount);
+    assert.equal('missingKeywords' in gated, false);
+    assert.equal('missingSections' in gated, false);
+
+    const serialized = JSON.stringify(gated);
+    assert.equal(serialized.includes('GraphQL'), false);
+    assert.equal(serialized.includes('Microservices'), false);
+    assert.equal(serialized.includes('MongoDB'), false);
+    assert.equal(serialized.includes('PostgreSQL'), false);
+    assert.equal(serialized.includes('Redux'), false);
   });
 });
 
