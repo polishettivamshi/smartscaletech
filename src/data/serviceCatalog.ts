@@ -1,5 +1,5 @@
-import { canonicalServiceSlugs } from './serviceRoutes';
-import { servicePages, ServicePageData, WHATSAPP_URL } from './servicePages';
+import { canonicalServiceSlugs } from './serviceRoutes.js';
+import { servicePages, type ServicePageData, WHATSAPP_URL } from './servicePages.js';
 
 export type ServiceVertical = 'business' | 'career';
 

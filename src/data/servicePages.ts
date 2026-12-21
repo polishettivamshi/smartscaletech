@@ -1,4 +1,4 @@
-import { serviceRoutes } from './serviceRoutes';
+import { serviceRoutes } from './serviceRoutes.js';
 
 export interface ServiceFAQ {
   q: string;
