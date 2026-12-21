@@ -1,0 +1,12 @@
+# Copy to wrangler.toml only if using Deployment Option B (Cloudflare Workers Free Tier).
+# Do NOT deploy both Option A (Vercel) and Option B (Cloudflare Worker) webhooks simultaneously.
+name = "smartscaletech-telegram-bot"
+main = "cloudflare-worker.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+TELEGRAM_BOT_ENABLED = "true"
+
+# Set secrets via Wrangler CLI (never commit tokens):
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put TELEGRAM_WEBHOOK_SECRET

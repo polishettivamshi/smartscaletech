@@ -14,6 +14,7 @@ import {
   scanResumeText,
   scanResumeVsJD,
 } from './src/lib/atsScanner.js';
+import { handleTelegramWebhook } from './telegram/handler.js';
 
 dotenv.config();
 
@@ -33,6 +34,15 @@ async function startServer() {
   });
 
   app.use(express.json({ limit: '128kb' }));
+
+  // Isolated Telegram Bot webhook endpoint (SmartScaleTech @SmartScaleTechBot)
+  app.all('/api/telegram/webhook', async (req, res) => {
+    await handleTelegramWebhook(
+      { method: req.method, headers: req.headers, body: req.body },
+      res,
+      process.env
+    );
+  });
 
   app.post('/api/ats/scan', (req, res) => {
     try {

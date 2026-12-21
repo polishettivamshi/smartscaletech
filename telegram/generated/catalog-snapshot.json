@@ -1,0 +1,429 @@
+{
+  "generatedAt": "2026-12-21T16:44:20.604Z",
+  "bot": {
+    "companyName": "SmartScaleTech",
+    "founderName": "Vamshi Polishetti",
+    "websiteUrl": "https://smartscaletech.vercel.app",
+    "botName": "SmartScaleTech",
+    "botUsername": "@SmartScaleTechBot",
+    "botUrl": "https://t.me/SmartScaleTechBot",
+    "email": "smartscaletechforyou@gmail.com",
+    "location": "Hitech City, Hyderabad, Telangana, India",
+    "brandTheme": "Cream, Carbon Black and Burnt Orange",
+    "approvedWebDevTimeline": "3–5 working days for standard five-page websites. Advanced websites, custom web applications, AI integrations and API development timelines depend on project scope and complexity.",
+    "utm": {
+      "source": "telegram",
+      "medium": "bot",
+      "campaign": "organic_leads"
+    }
+  },
+  "totalStructuredServices": 19,
+  "totalEstimatorItems": 18,
+  "coverageReport": [
+    {
+      "name": "ATS Resume Writing",
+      "slug": "resume-writing",
+      "telegramCategory": "career",
+      "websiteRoute": "/services/resume-writing",
+      "pricingSource": "src/data/bundleCatalog.ts#ats-resume",
+      "offerServiceId": "ats-resume",
+      "availableInTelegram": true
+    },
+    {
+      "name": "LinkedIn Optimization",
+      "slug": "linkedin-optimization",
+      "telegramCategory": "career",
+      "websiteRoute": "/services/linkedin-optimization",
+      "pricingSource": "src/data/bundleCatalog.ts#linkedin-opt",
+      "offerServiceId": "linkedin-opt",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Naukri Profile Optimization",
+      "slug": "naukri-optimization",
+      "telegramCategory": "career",
+      "websiteRoute": "/services/naukri-optimization",
+      "pricingSource": "src/data/bundleCatalog.ts#naukri-indeed",
+      "offerServiceId": "naukri-indeed",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Indeed Profile Optimization",
+      "slug": "indeed-optimization",
+      "telegramCategory": "career",
+      "websiteRoute": "/services/indeed-optimization",
+      "pricingSource": "src/data/bundleCatalog.ts#naukri-indeed",
+      "offerServiceId": "naukri-indeed",
+      "availableInTelegram": true
+    },
+    {
+      "name": "1-on-1 Interview Coaching",
+      "slug": "interview-coaching",
+      "telegramCategory": "career",
+      "websiteRoute": "/services/interview-coaching",
+      "pricingSource": "src/data/bundleCatalog.ts#interview-coaching",
+      "offerServiceId": "interview-coaching",
+      "availableInTelegram": true
+    },
+    {
+      "name": "GitHub & Portfolio Audit",
+      "slug": "github-audit",
+      "telegramCategory": "career",
+      "websiteRoute": "/services/github-audit",
+      "pricingSource": "src/data/bundleCatalog.ts#github-audit",
+      "offerServiceId": "github-audit",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Cover Letter Mastery",
+      "slug": "cover-letter",
+      "telegramCategory": "career",
+      "websiteRoute": "/services/cover-letter",
+      "pricingSource": "src/data/bundleCatalog.ts#cover-letter",
+      "offerServiceId": "cover-letter",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Salary Negotiation Tips",
+      "slug": "salary-negotiation",
+      "telegramCategory": "career",
+      "websiteRoute": "/services/salary-negotiation",
+      "pricingSource": "src/data/bundleCatalog.ts#salary-negotiation",
+      "offerServiceId": "salary-negotiation",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Personal Portfolios",
+      "slug": "personal-portfolio",
+      "telegramCategory": "career",
+      "websiteRoute": "/services/personal-portfolio",
+      "pricingSource": "src/data/bundleCatalog.ts#portfolio-site",
+      "offerServiceId": "portfolio-site",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Web Development",
+      "slug": "web-development",
+      "telegramCategory": "business",
+      "websiteRoute": "/services/web-development",
+      "pricingSource": "src/data/bundleCatalog.ts#web-development",
+      "offerServiceId": "web-development",
+      "availableInTelegram": true
+    },
+    {
+      "name": "UI/UX Design",
+      "slug": "ui-ux-design",
+      "telegramCategory": "business",
+      "websiteRoute": "/services/ui-ux-design",
+      "pricingSource": "src/data/bundleCatalog.ts#ui-ux-design",
+      "offerServiceId": "ui-ux-design",
+      "availableInTelegram": true
+    },
+    {
+      "name": "AI Integration",
+      "slug": "ai-integration",
+      "telegramCategory": "business",
+      "websiteRoute": "/services/ai-integration",
+      "pricingSource": "src/data/bundleCatalog.ts#ai-integration",
+      "offerServiceId": "ai-integration",
+      "availableInTelegram": true
+    },
+    {
+      "name": "API Development & Integration",
+      "slug": "api-development",
+      "telegramCategory": "business",
+      "websiteRoute": "/services/api-development",
+      "pricingSource": "src/data/bundleCatalog.ts#api-development",
+      "offerServiceId": "api-development",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Cloud Deployment & DevOps",
+      "slug": "cloud-devops",
+      "telegramCategory": "business",
+      "websiteRoute": "/services/cloud-devops",
+      "pricingSource": "src/data/bundleCatalog.ts#cloud-devops",
+      "offerServiceId": "cloud-devops",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Digital Marketing (SEO & Growth)",
+      "slug": "seo-growth",
+      "telegramCategory": "business",
+      "websiteRoute": "/services/seo-growth",
+      "pricingSource": "src/data/bundleCatalog.ts#seo-growth",
+      "offerServiceId": "seo-growth",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Content Strategy",
+      "slug": "content-strategy",
+      "telegramCategory": "business",
+      "websiteRoute": "/services/content-strategy",
+      "pricingSource": "src/data/bundleCatalog.ts#content-strategy",
+      "offerServiceId": "content-strategy",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Ad Campaigns",
+      "slug": "ad-campaigns",
+      "telegramCategory": "business",
+      "websiteRoute": "/services/ad-campaigns",
+      "pricingSource": "src/data/bundleCatalog.ts#ad-campaigns",
+      "offerServiceId": "ad-campaigns",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Brand Identity",
+      "slug": "brand-identity",
+      "telegramCategory": "business",
+      "websiteRoute": "/services/brand-identity",
+      "pricingSource": "src/data/bundleCatalog.ts#brand-identity",
+      "offerServiceId": "brand-identity",
+      "availableInTelegram": true
+    },
+    {
+      "name": "Final Year Projects",
+      "slug": "final-year-projects",
+      "telegramCategory": "education",
+      "websiteRoute": "/services/final-year-projects",
+      "pricingSource": "src/data/bundleCatalog.ts#final-year-project",
+      "offerServiceId": "final-year-project",
+      "availableInTelegram": true
+    }
+  ],
+  "bundles": [
+    {
+      "id": "career-starter",
+      "name": "Career Starter",
+      "scope": "Resume, LinkedIn & Job Portals",
+      "originalSubtotal": "1,046",
+      "oneTimePrice": "899",
+      "bundleNote": "14% Bundle Savings · Save ₹147",
+      "turnaround": "24–48 hrs first draft (revisions included)",
+      "revisions": "Unlimited revisions until interview-ready",
+      "limitation": "Covers 1 target role track; password-free copy handover.",
+      "features": [
+        "Role-Specific ATS Resume (Word + PDF)",
+        "LinkedIn Profile & Headline Rewrite",
+        "Naukri & Indeed Keyword Setup",
+        "GitHub Profile README & Structure",
+        "Direct 1-on-1 Founder Support"
+      ],
+      "popular": false
+    },
+    {
+      "id": "portfolio-launch",
+      "name": "Portfolio Launch",
+      "scope": "Website + Career Branding Bundle",
+      "originalSubtotal": "2,246",
+      "oneTimePrice": "1,999",
+      "bundleNote": "11% Bundle Savings · Save ₹247",
+      "turnaround": "3–7 days (scoped before kickoff)",
+      "revisions": "Iterative review rounds included",
+      "limitation": "Custom domain fee (if purchased) is billed directly to registrar.",
+      "features": [
+        "Custom Responsive Portfolio Website",
+        "Full ATS Resume Writing Included",
+        "LinkedIn & GitHub Bio & Repo Setup",
+        "Free Cloud Deployment Setup (₹0/mo Hosting)",
+        "Google SEO & Schema Structured Data",
+        "Full Source Code Handover & Walkthrough"
+      ],
+      "popular": true
+    },
+    {
+      "id": "business-web",
+      "name": "Business Web",
+      "scope": "5-Page Company Website & SEO",
+      "originalSubtotal": "5,498",
+      "oneTimePrice": "4,999",
+      "bundleNote": "9% Bundle Savings · Save ₹499",
+      "turnaround": "3–5 working days for standard five-page websites. Advanced websites, custom web applications, AI integrations and API development timelines depend on project scope and complexity.",
+      "revisions": "Milestone reviews + 30 days post-launch support",
+      "limitation": "Fixed 5-page informational scope; complex apps & SaaS scoped separately.",
+      "features": [
+        "Up to 5 Custom Designed Responsive Pages",
+        "WhatsApp Lead Capture & Inquiry Forms",
+        "Google Search Console & Schema Setup",
+        "Performance & Mobile-First Engineering",
+        "Edge Cloud Hosting Setup (Zero Monthly Lock-in)",
+        "30 Days Post-Launch Support & Maintenance"
+      ],
+      "popular": false
+    }
+  ],
+  "discountTiers": [
+    {
+      "items": "1 item",
+      "rate": "0% discount"
+    },
+    {
+      "items": "2 distinct items",
+      "rate": "10% discount"
+    },
+    {
+      "items": "3–4 distinct items",
+      "rate": "15% discount"
+    },
+    {
+      "items": "5+ distinct items",
+      "rate": "20% discount"
+    }
+  ],
+  "addons": [
+    {
+      "id": "rush-24h",
+      "name": "Express Priority Turnaround (24-Hour Priority)",
+      "standardPrice": 499,
+      "price": 399
+    },
+    {
+      "id": "extra-jd-tailoring",
+      "name": "Additional Role/JD Resume Variant",
+      "standardPrice": 199,
+      "price": 159
+    },
+    {
+      "id": "domain-dns-setup",
+      "name": "Custom Domain & DNS Configuration Support",
+      "standardPrice": 499,
+      "price": 399
+    }
+  ],
+  "freeTools": [
+    {
+      "id": "ats-checker",
+      "name": "ATS Resume Checker",
+      "tag": "Free · Browser-Side",
+      "description": "Analyze your resume for keyword coverage, standard sections, measurable achievements and potential improvement opportunities.",
+      "benefits": [
+        "Free Resume Check (no account required)",
+        "Role-based diagnostic across 79 benchmark roles",
+        "Keyword coverage & STAR metrics feedback",
+        "Practical improvement recommendations"
+      ],
+      "ctaLabel": "Launch ATS Checker",
+      "path": "/free-ats-resume-checker",
+      "url": "https://smartscaletech.vercel.app/free-ats-resume-checker?utm_source=telegram&utm_medium=bot&utm_campaign=organic_leads",
+      "disclaimer": "Diagnostic scores are internal heuristic estimates — not actual employer ATS scores or hiring guarantees. Please do not upload resumes directly inside Telegram."
+    },
+    {
+      "id": "jd-matcher",
+      "name": "Resume & Job Description Matcher",
+      "tag": "Free · Keyword Audit",
+      "description": "Compare your resume with a target job description to identify relevant keywords and potential skill alignment gaps.",
+      "benefits": [
+        "Paste any live Job Description alongside your resume",
+        "Spot missing technical skills and role keywords",
+        "Review skill alignment gaps before applying"
+      ],
+      "ctaLabel": "Launch Resume Matcher",
+      "path": "/free-ats-resume-checker",
+      "url": "https://smartscaletech.vercel.app/free-ats-resume-checker?utm_source=telegram&utm_medium=bot&utm_campaign=organic_leads",
+      "disclaimer": "Open the tool and switch to the Job Description match tab. Scores are internal estimates, not employer ATS scores or hiring guarantees. Do not upload resumes in Telegram."
+    },
+    {
+      "id": "linkedin-headline",
+      "name": "LinkedIn Headline Generator",
+      "tag": "Free · 220-Char Ready",
+      "description": "Generate professional LinkedIn headline suggestions based on your career profile and target role.",
+      "benefits": [
+        "Recruiter-searchable headlines under 220 characters",
+        "Matching About section starter tailored to your stack",
+        "Useful for both LinkedIn and Naukri profiles"
+      ],
+      "ctaLabel": "Generate LinkedIn Headline",
+      "path": "/linkedin-headline-generator",
+      "url": "https://smartscaletech.vercel.app/linkedin-headline-generator?utm_source=telegram&utm_medium=bot&utm_campaign=organic_leads"
+    },
+    {
+      "id": "readiness-audit",
+      "name": "Job Readiness Audit",
+      "tag": "Free · 6 Checkpoints",
+      "description": "Evaluate your career preparation and identify areas that may require improvement before applying for jobs.",
+      "benefits": [
+        "60-second 6-checkpoint diagnostic",
+        "Covers ATS health, LinkedIn, Naukri, GitHub & interviews",
+        "Actionable priority checklist before applying"
+      ],
+      "ctaLabel": "Start Job Readiness Audit",
+      "path": "/job-readiness-audit",
+      "url": "https://smartscaletech.vercel.app/job-readiness-audit?utm_source=telegram&utm_medium=bot&utm_campaign=organic_leads"
+    },
+    {
+      "id": "package-builder",
+      "name": "Custom Package Builder",
+      "tag": "Free Estimator · 10–20% Off",
+      "description": "Create a personalized package by selecting services that match your requirements and budget.",
+      "benefits": [
+        "Mix and match 18 items covering all 19 studio services",
+        "Live add-ons and automatic 10% / 15% / 20% discount calculation",
+        "Direct inquiry and quotation breakdown"
+      ],
+      "ctaLabel": "Build Your Package",
+      "path": "/custom-package-builder",
+      "url": "https://smartscaletech.vercel.app/custom-package-builder?utm_source=telegram&utm_medium=bot&utm_campaign=organic_leads"
+    }
+  ],
+  "consultations": [
+    {
+      "id": "resume-review",
+      "title": "Free Initial Resume Review",
+      "audience": "Career Seekers",
+      "description": "Quick diagnostic feedback on ATS readability, section layout, and keyword alignment before you decide on a rewrite.",
+      "freeIncluded": "High-level ATS readability, section structure, and keyword pointers.",
+      "paidScope": "Full ATS resume rewrite in Word + PDF is a scoped paid service (from ₹239).",
+      "primaryLabel": "Run Free ATS Check",
+      "primaryPath": "/free-ats-resume-checker",
+      "requestUrl": "https://smartscaletech.vercel.app/request-service?service=resume-writing&utm_source=telegram&utm_medium=bot&utm_campaign=organic_leads"
+    },
+    {
+      "id": "linkedin-audit",
+      "title": "Free LinkedIn Profile Audit",
+      "audience": "Professionals",
+      "description": "High-level pointers on headline clarity, recruiter searchability, and summary positioning tailored to your target role.",
+      "freeIncluded": "High-level pointers on headline clarity and recruiter search positioning.",
+      "paidScope": "Full LinkedIn profile rewrite & custom banner is a scoped paid service (from ₹319).",
+      "primaryLabel": "Try Headline Generator",
+      "primaryPath": "/linkedin-headline-generator",
+      "requestUrl": "https://smartscaletech.vercel.app/request-service?service=linkedin-optimization&utm_source=telegram&utm_medium=bot&utm_campaign=organic_leads"
+    },
+    {
+      "id": "website-consult",
+      "title": "Free Business Website Consultation",
+      "audience": "Businesses & Startups",
+      "description": "Clarify page scope, recommended stack, mobile layout priorities, and transparent INR budget before development begins.",
+      "freeIncluded": "Initial page scope review, stack direction, and transparent INR estimate.",
+      "paidScope": "UI/UX design, website engineering, SEO setup, and deployment are scoped paid engagements.",
+      "primaryLabel": "Share Project Brief",
+      "primaryPath": "/request-service?service=web-development",
+      "requestUrl": "https://smartscaletech.vercel.app/request-service?service=web-development&utm_source=telegram&utm_medium=bot&utm_campaign=organic_leads"
+    },
+    {
+      "id": "ai-consult",
+      "title": "Free AI Automation Consultation",
+      "audience": "Founders & Teams",
+      "description": "Identify practical workflows where assistants, API integrations, or process automation reduce manual effort.",
+      "freeIncluded": "Initial workflow review to identify practical automation opportunities.",
+      "paidScope": "Custom AI integrations, API development, and deployment are scoped paid engagements.",
+      "primaryLabel": "Discuss AI Scope",
+      "primaryPath": "/request-service?service=ai-integration",
+      "requestUrl": "https://smartscaletech.vercel.app/request-service?service=ai-integration&utm_source=telegram&utm_medium=bot&utm_campaign=organic_leads"
+    }
+  ],
+  "courses": [
+    {
+      "slug": "python-development",
+      "title": "Python Backend Development",
+      "duration": "3 months",
+      "weeks": 12,
+      "trainingHours": 180,
+      "fee": "INR 30,000",
+      "marketFee": "INR 40,000",
+      "discount": "25% off",
+      "batchSize": "10–15 students",
+      "schedule": "Monday to Thursday and Saturday, 6:30 PM–10:00 PM IST, with a 30-minute break. Three instructional hours per session; the break is excluded."
+    }
+  ]
+}
