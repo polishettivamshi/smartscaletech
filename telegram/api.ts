@@ -1,5 +1,6 @@
 import type { InlineKeyboardMarkup } from './types.js';
 import type { BotCommandDefinition } from './config.js';
+import { cleanEnvValue } from './security.js';
 
 const TELEGRAM_API_BASE = 'https://api.telegram.org';
 const REQUEST_TIMEOUT_MS = 8000;
@@ -16,7 +17,7 @@ export async function callTelegramApi<T = unknown>(
   method: string,
   payload?: Record<string, unknown>
 ): Promise<TelegramApiResult<T>> {
-  const token = botToken.trim();
+  const token = cleanEnvValue(botToken);
   if (!token) {
     throw new Error('TELEGRAM_BOT_TOKEN is not configured');
   }
@@ -29,8 +30,16 @@ export async function callTelegramApi<T = unknown>(
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
-  const data = (await response.json()) as TelegramApiResult<T>;
-  return data;
+  const rawText = await response.text();
+  try {
+    return JSON.parse(rawText) as TelegramApiResult<T>;
+  } catch {
+    return {
+      ok: false,
+      error_code: response.status,
+      description: `Non-JSON response from Telegram API (HTTP ${response.status})`,
+    };
+  }
 }
 
 export async function sendMessage(

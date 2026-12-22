@@ -214,6 +214,8 @@ describe('SmartScaleTech Telegram Bot security & webhook lifecycle', () => {
     assert.equal(verifyWebhookSecret('wrong', 'secret1234567890').ok, false);
     assert.equal(verifyWebhookSecret('secret1234567890', '').ok, false);
     assert.equal(verifyWebhookSecret('secret1234567890', 'secret1234567890').ok, true);
+    assert.equal(verifyWebhookSecret('secret1234567890', '"secret1234567890"').ok, true);
+    assert.equal(verifyWebhookSecret('secret1234567890', "'secret1234567890'").ok, true);
 
     assert.equal(
       escapeHtml('<script>alert("x&y")</script>'),

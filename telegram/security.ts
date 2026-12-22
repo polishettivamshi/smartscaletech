@@ -26,8 +26,20 @@ export function isSafeHttpUrl(rawUrl: string): boolean {
   }
 }
 
+export function cleanEnvValue(value: string | undefined): string {
+  if (!value) return '';
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"') && trimmed.length >= 2) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'") && trimmed.length >= 2)
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 export function isBotEnabled(env: Record<string, string | undefined> = process.env): boolean {
-  const flag = env.TELEGRAM_BOT_ENABLED?.trim().toLowerCase();
+  const flag = cleanEnvValue(env.TELEGRAM_BOT_ENABLED).toLowerCase();
   return flag !== 'false' && flag !== '0' && flag !== 'off';
 }
 
@@ -48,7 +60,7 @@ export function verifyWebhookSecret(
   headerValue: string | string[] | undefined,
   expectedSecret: string | undefined
 ): { ok: boolean; reason?: string } {
-  const secret = expectedSecret?.trim() ?? '';
+  const secret = cleanEnvValue(expectedSecret);
   if (!secret) {
     return { ok: false, reason: 'TELEGRAM_WEBHOOK_SECRET is not configured' };
   }
@@ -57,7 +69,7 @@ export function verifyWebhookSecret(
     return { ok: false, reason: 'Missing webhook secret header' };
   }
 
-  if (!constantTimeEquals(secret, provided)) {
+  if (!constantTimeEquals(secret, provided.trim())) {
     return { ok: false, reason: 'Invalid webhook secret' };
   }
 

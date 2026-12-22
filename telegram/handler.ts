@@ -2,7 +2,12 @@ import type { TelegramUpdate } from './types.js';
 import { BOT_CONFIG } from './config.js';
 import { answerCallbackQuery, editMessageText, sendMessage } from './api.js';
 import { handleIncomingMessage, resolveCallbackQuery } from './router.js';
-import { isBotEnabled, isValidTelegramUpdate, verifyWebhookSecret } from './security.js';
+import {
+  cleanEnvValue,
+  isBotEnabled,
+  isValidTelegramUpdate,
+  verifyWebhookSecret,
+} from './security.js';
 
 export interface WebhookRequestLike {
   method?: string;
@@ -27,6 +32,24 @@ function getHeader(
   return undefined;
 }
 
+function parseBodyIfNeeded(body: unknown): unknown {
+  if (typeof body === 'string') {
+    try {
+      return JSON.parse(body);
+    } catch {
+      return null;
+    }
+  }
+  if (body instanceof Uint8Array) {
+    try {
+      return JSON.parse(new TextDecoder().decode(body));
+    } catch {
+      return null;
+    }
+  }
+  return body;
+}
+
 export async function handleTelegramWebhook(
   req: WebhookRequestLike,
   res: WebhookResponseLike,
@@ -34,6 +57,8 @@ export async function handleTelegramWebhook(
 ): Promise<void> {
   const method = (req.method ?? 'GET').toUpperCase();
   const enabled = isBotEnabled(env);
+  const botToken = cleanEnvValue(env.TELEGRAM_BOT_TOKEN);
+  const webhookSecret = cleanEnvValue(env.TELEGRAM_WEBHOOK_SECRET);
 
   if (method === 'GET') {
     res.status(200).json({
@@ -41,7 +66,7 @@ export async function handleTelegramWebhook(
       bot: BOT_CONFIG.botUsername,
       mode: 'webhook',
       enabled,
-      configured: Boolean(env.TELEGRAM_BOT_TOKEN?.trim() && env.TELEGRAM_WEBHOOK_SECRET?.trim()),
+      configured: Boolean(botToken && webhookSecret),
     });
     return;
   }
@@ -58,32 +83,38 @@ export async function handleTelegramWebhook(
 
   const secretCheck = verifyWebhookSecret(
     getHeader(req.headers, 'x-telegram-bot-api-secret-token'),
-    env.TELEGRAM_WEBHOOK_SECRET
+    webhookSecret
   );
   if (!secretCheck.ok) {
+    console.warn('[Telegram Webhook Auth Rejected]', secretCheck.reason);
     res.status(401).json({ error: 'Unauthorized webhook request' });
     return;
   }
 
-  const botToken = env.TELEGRAM_BOT_TOKEN?.trim() ?? '';
   if (!botToken) {
+    console.error('[Telegram Webhook Config Error] TELEGRAM_BOT_TOKEN is missing');
     res.status(503).json({ error: 'Telegram bot token is not configured' });
     return;
   }
 
-  if (!isValidTelegramUpdate(req.body)) {
+  const parsedBody = parseBodyIfNeeded(req.body);
+  if (!isValidTelegramUpdate(parsedBody)) {
+    console.warn('[Telegram Webhook Invalid Payload]', typeof req.body);
     res.status(400).json({ error: 'Invalid Telegram update payload' });
     return;
   }
 
-  const update = req.body as unknown as TelegramUpdate;
+  const update = parsedBody as unknown as TelegramUpdate;
 
   try {
     if (update.callback_query) {
       const cq = update.callback_query;
       const { view, answerText } = resolveCallbackQuery(cq);
 
-      await answerCallbackQuery(botToken, cq.id, answerText).catch(() => null);
+      const cbAck = await answerCallbackQuery(botToken, cq.id, answerText).catch(() => null);
+      if (cbAck && !cbAck.ok) {
+        console.warn('[Telegram answerCallbackQuery Failed]', cbAck.error_code, cbAck.description);
+      }
 
       const chatId = cq.message?.chat?.id;
       const messageId = cq.message?.message_id;
@@ -99,13 +130,17 @@ export async function handleTelegramWebhook(
         if (!editRes.ok) {
           const desc = (editRes.description ?? '').toLowerCase();
           if (!desc.includes('message is not modified')) {
-            await sendMessage(
+            console.warn('[Telegram editMessageText Failed]', editRes.error_code, editRes.description);
+            const fallbackRes = await sendMessage(
               botToken,
               chatId,
               view.text,
               view.replyMarkup,
               view.disableWebPagePreview ?? true
             );
+            if (!fallbackRes.ok) {
+              console.error('[Telegram sendMessage Fallback Failed]', fallbackRes.error_code, fallbackRes.description);
+            }
           }
         }
       }
@@ -113,13 +148,18 @@ export async function handleTelegramWebhook(
       const msg = update.message;
       if (msg?.chat?.id && typeof msg.chat.id === 'number') {
         const view = handleIncomingMessage(msg);
-        await sendMessage(
+        const sendRes = await sendMessage(
           botToken,
           msg.chat.id,
           view.text,
           view.replyMarkup,
           view.disableWebPagePreview ?? true
         );
+        if (!sendRes.ok) {
+          console.error('[Telegram sendMessage Failed]', sendRes.error_code, sendRes.description);
+        }
+      } else {
+        console.warn('[Telegram Webhook Ignored Update] No message.chat.id or callback_query');
       }
     }
 
