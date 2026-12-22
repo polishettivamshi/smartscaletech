@@ -23,23 +23,44 @@ interface CertificateRow {
 
 interface QueryableDb {
   query<T>(text: string, values?: unknown[]): Promise<{ rows: T[] }>;
+  end?: () => Promise<void>;
 }
 
 let pool: QueryableDb | undefined;
 
+function cleanEnv(value: string | undefined): string {
+  if (!value) return '';
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"') && trimmed.length >= 2) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'") && trimmed.length >= 2)
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 function getPool(): QueryableDb {
   if (pool) return pool;
-  if (!process.env.DATABASE_URL) {
+  const connectionString = cleanEnv(process.env.DATABASE_URL);
+  if (!connectionString) {
     console.warn('[AI Studio] DATABASE_URL not configured — pg mock active');
     pool = { query: async () => ({ rows: [] }) };
     return pool;
   }
+
+  const sslFlag = cleanEnv(process.env.DATABASE_SSL).toLowerCase();
+  const disableSsl =
+    sslFlag === 'false' ||
+    sslFlag === '0' ||
+    /sslmode=disable/i.test(connectionString);
+
   try {
     pool = new Pool({
-      connectionString: process.env.DATABASE_URL,
-      // Hosted PostgreSQL providers commonly require TLS. Local development can
-      // use an unencrypted connection by setting DATABASE_SSL=false.
-      ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
+      connectionString,
+      // Hosted PostgreSQL providers commonly require TLS. Local development or
+      // sslmode=disable URLs can use an unencrypted connection.
+      ssl: disableSsl ? false : { rejectUnauthorized: false },
       max: 5,
       connectionTimeoutMillis: 5000,
     });
@@ -72,7 +93,16 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     if (!result.rows[0]) return res.status(404).json({ error: 'Certificate not found' });
     return res.status(200).json({ certificate: result.rows[0] });
   } catch (error) {
-    console.error('[Certificate Lookup Error]', error);
+    const err = error as { code?: string; message?: string };
+    console.error('[Certificate Lookup Error]', {
+      code: err?.code ?? 'UNKNOWN',
+      message: typeof err?.message === 'string' ? err.message.slice(0, 200) : 'Database error',
+    });
+    const stalePool = pool;
+    pool = undefined;
+    if (stalePool?.end) {
+      await stalePool.end().catch(() => {});
+    }
     return res.status(503).json({ error: 'Certificate verification is temporarily unavailable' });
   }
 }
