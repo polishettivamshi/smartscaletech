@@ -15,6 +15,7 @@ import {
   scanResumeVsJD,
 } from './src/lib/atsScanner.js';
 import { handleTelegramWebhook } from './telegram/handler.js';
+import { handleWhatsAppWebhook } from './whatsapp/handler.js';
 
 dotenv.config();
 
@@ -33,12 +34,38 @@ async function startServer() {
     next();
   });
 
-  app.use(express.json({ limit: '128kb' }));
+  app.use(
+    express.json({
+      limit: '128kb',
+      verify: (req, _res, buf) => {
+        const url = req.url ?? '';
+        if (url.startsWith('/api/whatsapp/webhook')) {
+          (req as typeof req & { rawBody?: Buffer }).rawBody = Buffer.from(buf);
+        }
+      },
+    })
+  );
 
   // Isolated Telegram Bot webhook endpoint (SmartScaleTech @SmartScaleTechBot)
   app.all('/api/telegram/webhook', async (req, res) => {
     await handleTelegramWebhook(
       { method: req.method, headers: req.headers, body: req.body },
+      res,
+      process.env
+    );
+  });
+
+  // Isolated WhatsApp Cloud API webhook endpoint (free-tier service replies only)
+  app.all('/api/whatsapp/webhook', async (req, res) => {
+    const rawBody = (req as typeof req & { rawBody?: Buffer }).rawBody;
+    await handleWhatsAppWebhook(
+      {
+        method: req.method,
+        query: req.query as Record<string, string | string[] | undefined>,
+        headers: req.headers,
+        body: req.body,
+        rawBody,
+      },
       res,
       process.env
     );
